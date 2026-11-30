@@ -1,0 +1,30 @@
+{
+  "name": "inssaprovaweb-firebase",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "prepare:bank": "node scripts/prepare-bank.mjs",
+    "build": "npm run prepare:bank && tsc --noEmit && vite build",
+    "test": "node --test tests/bank.test.mjs tests/pix.test.mjs",
+    "test:rules": "firebase emulators:exec --only firestore --project demo-inssaprovaweb \"node --test tests/firestore.test.mjs\"",
+    "deploy": "firebase deploy --only hosting,firestore:rules,firestore:indexes"
+  },
+  "dependencies": {
+    "firebase": "13.4.0",
+    "lucide-react": "1.31.0",
+    "react": "19.2.6",
+    "react-dom": "19.2.6"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "6.0.0",
+    "@types/node": "22.19.19",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.0.2",
+    "firebase-tools": "15.37.0",
+    "typescript": "5.9.3",
+    "vite": "8.0.13"
+  }
+}

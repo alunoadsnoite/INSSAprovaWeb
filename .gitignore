@@ -1,0 +1,24 @@
+node_modules/
+dist/
+outputs/
+.firebase/
+.firebase-local/
+*.log
+.env*
+!.env.example
+public/firebase-config.json
+
+node_modules
+
+# Arquivos locais e credenciais
+node_modules/
+dist/
+.firebase/
+.env
+.env.*
+!.env.example
+*.log
+*.pem
+*.key
+*service-account*.json
+*serviceAccount*.json

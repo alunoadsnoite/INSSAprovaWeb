@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function signedIn(){return request.auth != null && request.auth.token.email_verified == true && request.auth.token.firebase.sign_in_provider == 'google.com';}
+  function admin(){return signedIn() && request.auth.token.email == 'valdenor.tavares@gmail.com';}
+  function paid(){return signedIn() && exists(/databases/$(database)/documents/entitlements/$(request.auth.uid)) && get(/databases/$(database)/documents/entitlements/$(request.auth.uid)).data.active == true && (get(/databases/$(database)/documents/entitlements/$(request.auth.uid)).data.expiresAt == null || get(/databases/$(database)/documents/entitlements/$(request.auth.uid)).data.expiresAt > request.time);}
+  function validStore(d){return d.keys().hasOnly(['enabled','amount','days']) && d.enabled is bool && d.amount is int && d.amount == 2000 && d.days is int && d.days == 0;}
+  function store(){return get(/databases/$(database)/documents/config/store).data;}
+  function validOrder(d,uid){return d.keys().hasOnly(['userId','email','name','amount','days','status','reference','createdAt']) && d.userId == uid && d.email == request.auth.token.email && d.name is string && d.name.size() > 0 && d.name.size() <= 120 && d.amount == store().amount && d.days == store().days && d.status == 'pending' && d.reference == '' && d.createdAt == request.time && store().enabled == true;}
+  match /config/store {
+   allow get: if true;
+   allow create, update: if admin() && validStore(request.resource.data);
+   allow delete, list: if false;
+  }
+  match /config/billing {
+   allow get: if signedIn();
+   allow create, update: if admin() && request.resource.data.keys().hasOnly(['pixKey','recipient','city']) && request.resource.data.pixKey is string && request.resource.data.pixKey.size() <= 77 && request.resource.data.recipient is string && request.resource.data.recipient.size() > 0 && request.resource.data.recipient.size() <= 80 && request.resource.data.city is string && request.resource.data.city.size() > 0 && request.resource.data.city.size() <= 50;
+   allow list, delete: if false;
+  }
+  match /orders/{uid} {
+   allow get: if admin() || (signedIn() && request.auth.uid == uid);
+   allow list: if admin();
+   allow create: if signedIn() && request.auth.uid == uid && validOrder(request.resource.data,uid);
+   allow update: if admin() || (signedIn() && request.auth.uid == uid && resource.data.status == 'pending' && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reference','submittedAt']) && request.resource.data.reference is string && request.resource.data.reference.size() >= 3 && request.resource.data.reference.size() <= 150 && request.resource.data.submittedAt == request.time) || (signedIn() && request.auth.uid == uid && resource.data.status == 'rejected' && validOrder(request.resource.data,uid));
+   allow delete: if false;
+  }
+  match /entitlements/{uid} {
+   allow get: if admin() || (signedIn() && request.auth.uid == uid);
+   allow list: if admin();
+   allow create, update: if admin() && request.resource.data.keys().hasOnly(['active','expiresAt','paymentId','grantedAt']) && request.resource.data.active is bool && (request.resource.data.expiresAt == null || request.resource.data.expiresAt is timestamp) && request.resource.data.paymentId == uid && request.resource.data.grantedAt == request.time;
+   allow delete: if false;
+  }
+  match /questionPacks/{pack} {
+   allow get, list: if admin() || paid();
+   allow create, update: if admin() && request.resource.data.keys().hasOnly(['version','subject','index','count','questionsJSON']) && request.resource.data.version is string && request.resource.data.version.matches('^[a-f0-9]{64}$') && request.resource.data.subject is string && request.resource.data.index is int && request.resource.data.count is int && request.resource.data.count > 0 && request.resource.data.count <= 150 && request.resource.data.questionsJSON is string && request.resource.data.questionsJSON.size() <= 850000;
+   allow delete: if admin();
+  }
+  match /{document=**}{allow read, write: if false;}
+ }
+}
