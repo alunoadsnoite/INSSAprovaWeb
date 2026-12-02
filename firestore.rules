@@ -30,6 +30,25 @@ service cloud.firestore {
    allow create, update: if admin() && request.resource.data.keys().hasOnly(['active','expiresAt','paymentId','grantedAt']) && request.resource.data.active is bool && (request.resource.data.expiresAt == null || request.resource.data.expiresAt is timestamp) && request.resource.data.paymentId == uid && request.resource.data.grantedAt == request.time;
    allow delete: if false;
   }
+
+  match /config/questionBank {
+   allow get: if admin() || paid();
+   allow create, update: if admin()
+    && request.resource.data.keys().hasAll(
+      ['version','total','packCount'])
+    && request.resource.data.keys().hasOnly(
+      ['version','total','packCount'])
+    && request.resource.data.version is string
+    && request.resource.data.version.matches('^[a-f0-9]{64}$')
+    && request.resource.data.total is int
+    && request.resource.data.total > 0
+    && request.resource.data.total <= 100000
+    && request.resource.data.packCount is int
+    && request.resource.data.packCount > 0
+    && request.resource.data.packCount <= 100000;
+   allow list, delete: if false;
+  }
+
   match /questionPacks/{pack} {
    allow get, list: if admin() || paid();
    allow create, update: if admin() && request.resource.data.keys().hasOnly(['version','subject','index','count','questionsJSON']) && request.resource.data.version is string && request.resource.data.version.matches('^[a-f0-9]{64}$') && request.resource.data.subject is string && request.resource.data.index is int && request.resource.data.count is int && request.resource.data.count > 0 && request.resource.data.count <= 150 && request.resource.data.questionsJSON is string && request.resource.data.questionsJSON.size() <= 850000;

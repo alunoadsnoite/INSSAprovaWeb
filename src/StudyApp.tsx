@@ -23,6 +23,14 @@ export default function StudyApp(){
  const [tab,setTab]=useState('home');const [mobile,setMobile]=useState(false);const [state,setState]=useState<StudyState>(empty);const [ready,setReady]=useState(false);const [loadedKey,setLoadedKey]=useState('');const [me,setMe]=useState<Identity|null>(null);const [toast,setToast]=useState('');const [busy,setBusy]=useState(false);const [modal,setModal]=useState<string|null>(null);const [exitTab,setExitTab]=useState<string|null>(null);const [installEvent,setInstallEvent]=useState<any>(null);const [offline,setOffline]=useState(false);
  const [subject,setSubject]=useState('');const [topic,setTopic]=useState('');const [level,setLevel]=useState('');const [search,setSearch]=useState('');const [size,setSize]=useState(10);const [poolCount,setPoolCount]=useState<number|null>(null);
  const [session,setSession]=useState<Question[]|null>(null);const [position,setPosition]=useState(0);const [selected,setSelected]=useState<number|null>(null);const [revealed,setRevealed]=useState(false);const [confidence,setConfidence]=useState('Dúvida');const [mode,setMode]=useState('practice');const [examAnswers,setExamAnswers]=useState<Record<number,number>>({});const [seconds,setSeconds]=useState(1800);const [summary,setSummary]=useState<{correct:number;total:number;exam:boolean;answers?:Attempt[]}|null>(null);const [sessionAttempts,setSessionAttempts]=useState<Attempt[]>([]);
+ 
+ const [bankProgress,setBankProgress]=useState<{
+  sent:number;
+  total:number;
+  questions:number;
+  phase:string;
+ }|null>(null);
+ const [bankError,setBankError]=useState('');
  const [goalInput,setGoalInput]=useState('30');const [payment,setPayment]=useState<any>(null);const [paymentReference,setPaymentReference]=useState('');const [adminData,setAdminData]=useState<any>(null);const [billingForm,setBillingForm]=useState<Billing|null>(null);const [amountInput,setAmountInput]=useState('');const [approval,setApproval]=useState<any>(null);const [storageWarning,setStorageWarning]=useState(false);const [favoritesOnly,setFavoritesOnly]=useState(false);const bankFileRef=useRef<HTMLInputElement>(null);
  const finalizedRef=useRef(false);const fileRef=useRef<HTMLInputElement>(null);const stateRef=useRef(state);stateRef.current=state;
  const notify=(message:string)=>{setToast(message);};
@@ -173,7 +181,49 @@ setState(s=>accountKeyRef.current!==key?s:({...s,attempts:mergeAttempts(s.attemp
  </>:tab==='admin'&&me?.admin?<>
   <div className="page-heading"><div><span className="eyebrow">PAINEL DO ADMINISTRADOR</span><h1>Seu conteúdo. Seu negócio.</h1><p>Configure a cobrança e libere os acessos após conferir os pagamentos na sua conta.</p></div><button className="button secondary" onClick={loadAdmin}><RefreshCw size={17}/>Atualizar</button></div>
   {billingForm&&<section className="card admin-settings"><div className="section-heading"><div><h2>Configuração de acesso</h2><p>O Pix é direto para sua conta. A confirmação é feita por você.</p></div><span className={'tag '+(billingForm.enabled?'teal':'amber')}>{billingForm.enabled?'Vendas abertas':'Vendas ainda fechadas'}</span></div><div className="filter-grid"><label>Preço (R$)<input value="20,00" readOnly/></label><label>Duração em dias (0 = sem prazo)<input value="Sem vencimento" readOnly/></label><label>Chave Pix<input value={billingForm.pixKey} placeholder="E-mail, celular, CPF ou chave aleatória" onChange={e=>setBillingForm({...billingForm,pixKey:e.target.value})}/></label><label>Nome do recebedor<input value={billingForm.recipient} onChange={e=>setBillingForm({...billingForm,recipient:e.target.value})}/></label><label>Cidade do recebedor<input value={billingForm.city} onChange={e=>setBillingForm({...billingForm,city:e.target.value})}/></label></div><Banner>O login utiliza Firebase Authentication. Habilite o provedor Google no projeto e mantenha este endereço entre os domínios autorizados.</Banner><label className="checkbox"><input type="checkbox" checked={billingForm.enabled} onChange={e=>setBillingForm({...billingForm,enabled:e.target.checked})}/>Abrir vendas depois de preencher e testar os dados</label><button className="button primary" disabled={busy} onClick={async()=>{setBusy(true);try{const amount=Math.round(Number(amountInput.replace(',','.'))*100);if(!Number.isFinite(amount))throw new Error('Informe um preço válido.');await api('admin/settings',{...billingForm,amount});await loadMe();notify('Configuração salva.');}catch(e){notify((e as Error).message)}finally{setBusy(false)}}}>Salvar configuração</button></section>}
-  <section className="card admin-settings"><div className="section-heading"><div><h2>Banco protegido de questões</h2><p>Importe o arquivo seed/questions.json que acompanha esta versão. O arquivo completo fica no Firestore, protegido pelas regras de acesso.</p></div></div><button className="button secondary" disabled={busy} onClick={()=>bankFileRef.current?.click()}><Upload size={17}/>Importar banco completo</button><input className="hidden" ref={bankFileRef} type="file" accept=".json,application/json" onChange={async e=>{const file=e.target.files?.[0];if(!file)return;setBusy(true);try{const result=await importQuestionBank(file);notify(`${result.count.toLocaleString('pt-BR')} questões importadas com proteção de acesso.`);}catch(error){notify((error as Error).message)}finally{setBusy(false);if(bankFileRef.current)bankFileRef.current.value=''}}}/></section>
+  <section className="card admin-settings"><div className="section-heading"><div><h2>Banco protegido de questões</h2><p>Importe o arquivo seed/questions.json que acompanha esta versão. O arquivo completo fica no Firestore, protegido pelas regras de acesso.</p></div></div><button className="button secondary" disabled={busy} onClick={()=>bankFileRef.current?.click()}><Upload size={17}/>
+{busy&&bankProgress?'Importando...':'Importar banco completo'}
+</button>
+
+{bankProgress&&<div
+ role="status"
+ aria-live="polite"
+ style={{marginTop:20,padding:16,borderRadius:12,
+ background:'rgba(22,163,74,0.08)'}}>
+ <strong>{bankError?'Importação interrompida':bankProgress.phase}</strong>
+ <progress
+  max={100}
+  value={bankProgress.phase==='Importação concluída'
+   ?100
+   :bankProgress.total
+    ?Math.floor(bankProgress.sent/bankProgress.total*99)
+    :0}
+  style={{width:'100%',height:18,
+   accentColor:'#16a34a',marginTop:12}}
+ />
+ <p>{bankProgress.sent} de {bankProgress.total} pacotes enviados</p>
+ <p>{bankProgress.questions.toLocaleString('pt-BR')} questões importadas</p>
+ {busy&&<small>Não feche nem atualize esta página.</small>}
+ {bankProgress.phase==='Importação concluída'&&
+  <strong style={{color:'#16a34a'}}>
+   Banco publicado com sucesso!
+  </strong>}
+</div>}
+
+{bankError&&<p role="alert" style={{color:'#dc2626'}}>
+ Falha na importação: {bankError}
+</p>}
+<input className="hidden" ref={bankFileRef} type="file" accept=".json,application/json" onChange={async e=>{const file=e.target.files?.[0];if(!file)return;setBusy(true);try{setBankError('');
+setBankProgress({
+ sent:0,total:0,questions:0,
+ phase:'Validando arquivo'
+});
+const result=await importQuestionBank(
+ file,setBankProgress
+);notify(`${result.count.toLocaleString('pt-BR')} questões importadas com proteção de acesso.`);}catch(error){
+ setBankError((error as Error).message);
+ notify((error as Error).message);
+}finally{setBusy(false);if(bankFileRef.current)bankFileRef.current.value=''}}}/></section>
   <section className="card recent-card"><div className="section-heading"><div><h2>Pagamentos e liberações</h2><p>Confira o valor e o nome do pagador no seu banco antes de aprovar.</p></div></div>{adminData?.payments?.length?adminData.payments.map((p:any)=><div className="payment-admin-row" key={p.id}><div><strong>{p.name}</strong><small>{p.email}</small><small>{p.reference?`Dados informados pelo pagador: ${p.reference}`:'Transferência ainda não informada'}</small></div><div><strong>{money(p.amount)}</strong><small>{p.days===0?'Sem prazo':`${p.days} dias`}</small><span className="tag neutral">{p.status==='approved'?'Aprovado':p.status==='rejected'?'Não confirmado':'Aguardando conferência'}</span></div>{p.status==='pending'&&<div className="payment-admin-actions"><button className="button primary" onClick={()=>setApproval(p)}>Conferir e aprovar</button><button className="text-button" onClick={async()=>{try{await api('admin/review',{id:p.id,action:'reject'});await loadAdmin();notify('Solicitação marcada como não confirmada.');}catch(e){notify((e as Error).message)}}}>Não confirmar</button></div>}</div>):<div className="inline-empty"><CreditCard size={28}/><p>As solicitações de acesso aparecerão aqui.</p></div>}</section>
  </>:<>
   <div className="page-heading"><div><span className="eyebrow">SUA PREPARAÇÃO, SEM COMPLICAÇÃO</span><h1>Mais foco para a sua conquista.</h1><p>Acesse o conteúdo completo com sua conta Google e pague por Pix.</p></div>{me?.admin&&<button className="button secondary" onClick={loadAdmin}><Settings size={17}/>Administrar acessos</button>}</div>

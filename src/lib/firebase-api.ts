@@ -28,7 +28,48 @@ async function cacheRead(key:string):Promise<Question[]|null>{try{return await n
 async function cacheWrite(key:string,rows:Question[]){try{await new Promise<void>((resolve,reject)=>{const open=indexedDB.open('inssaprovaweb-firebase-bank',1);open.onupgradeneeded=()=>open.result.createObjectStore('banks');open.onerror=()=>reject(open.error);open.onsuccess=()=>{const db=open.result;const tx=db.transaction('banks','readwrite');tx.objectStore('banks').put(rows,key);tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>{db.close();reject(tx.error)}}})}catch{/* Studying remains available when the device denies optional cache storage. */}}
 async function paidBank(ctx:FirebaseContext){const u=needUser(ctx);if(memoryBank?.uid===u.uid)return memoryBank.rows;const version=(catalog as any).bankVersion;const cached=await cacheRead(u.uid+':'+version);if(cached&&cached.length===catalog.total){memoryBank={uid:u.uid,rows:cached};return cached;}
  const result=await getDocs(query(collection(ctx.db,'questionPacks'),where('version','==',version)));if(result.empty)throw new Error('O banco completo ainda precisa ser importado pelo administrador.');const rows=result.docs.flatMap(d=>JSON.parse(d.data().questionsJSON)) as Question[];validateBank(rows);if(rows.length!==catalog.total)throw new Error('A importação do banco ainda não foi concluída. Tente novamente depois.');memoryBank={uid:u.uid,rows};await cacheWrite(u.uid+':'+version,rows);return rows;}
-export async function importQuestionBank(file:File){const ctx=await getFirebase();if(!ctx)throw new Error('Configure o projeto Firebase antes de importar.');needAdmin(ctx);if(file.size>30000000)throw new Error('O arquivo deve ter até 30 MB.');const rows=validateBank(JSON.parse(await file.text()));const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(rows))))).map(b=>b.toString(16).padStart(2,'0')).join('');if(hash!==(catalog as any).bankVersion)throw new Error('Selecione o arquivo seed/questions.json que acompanha esta versão do site.');const packs=makePacks(rows,hash);for(let i=0;i<packs.length;i+=10){const batch=writeBatch(ctx.db);packs.slice(i,i+10).forEach(p=>batch.set(doc(ctx.db,'questionPacks',p.id),p.data));await batch.commit();}memoryBank=null;return {count:rows.length,packs:packs.length};}
+export async function importQuestionBank(
+ file:File,
+ onProgress?:(progress:{
+  sent:number;
+  total:number;
+  questions:number;
+  phase:string;
+ })=>void
+){const ctx=await getFirebase();if(!ctx)throw new Error('Configure o projeto Firebase antes de importar.');needAdmin(ctx);if(file.size>30000000)throw new Error('O arquivo deve ter até 30 MB.');const rows=validateBank(JSON.parse(await file.text()));const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(rows))))).map(b=>b.toString(16).padStart(2,'0')).join('');if(hash!==(catalog as any).bankVersion)throw new Error('Selecione o arquivo seed/questions.json que acompanha esta versão do site.');const packs=makePacks(rows,hash);
+let imported=0;
+onProgress?.({
+ sent:0,total:packs.length,questions:0,
+ phase:'Enviando pacotes'
+});
+for(let i=0;i<packs.length;i+=10){const batch=writeBatch(ctx.db);packs.slice(i,i+10).forEach(p=>batch.set(doc(ctx.db,'questionPacks',p.id),p.data));await batch.commit();
+ imported+=packs.slice(i,i+10)
+  .reduce((sum,p)=>sum+p.data.count,0);
+ onProgress?.({
+  sent:Math.min(i+10,packs.length),
+  total:packs.length,
+  questions:imported,
+  phase:'Enviando pacotes'
+ });
+}
+onProgress?.({
+ sent:packs.length,total:packs.length,
+ questions:imported,
+ phase:'Registrando versão do banco'
+});
+const metadataBatch=writeBatch(ctx.db);
+metadataBatch.set(doc(ctx.db,'config','questionBank'),{
+ version:hash,
+ total:rows.length,
+ packCount:packs.length
+});
+await metadataBatch.commit();
+onProgress?.({
+ sent:packs.length,total:packs.length,
+ questions:rows.length,
+ phase:'Importação concluída'
+});
+memoryBank=null;return {count:rows.length,packs:packs.length};}
 export async function api(path:string,body?:any):Promise<any>{
  try{
   const route=path.split('?')[0];const ctx=await getFirebase();
