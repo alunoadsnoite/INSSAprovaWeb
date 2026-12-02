@@ -29,7 +29,7 @@ export default function StudyApp(){
  const [syncBusy,setSyncBusy]=useState(false);
  const syncLock=useRef(false);
  const accountKeyRef=useRef('');
- accountKeyRef.current=loadedKey;
+ accountKeyRef.current='inssaprovaweb-v1-'+(me?.user?.id||'visitante');
 
  async function syncProgress(){
    const uid=me?.user?.id;
@@ -92,7 +92,11 @@ export default function StudyApp(){
  function favorite(id:number){setState(s=>({...s,favorites:s.favorites.includes(id)?s.favorites.filter(i=>i!==id):[...s.favorites,id]}))}
  async function startSession(override?:string,exam=false,reviewQuestions?:Question[]){
   setBusy(true);try{let questions:Question[];
-   if(reviewQuestions){questions=reviewQuestions.slice(0,size)}else{const broad=override!==undefined;const params=new URLSearchParams({subject:override??subject,topic:broad?'':topic,level:broad?'':level,q:broad?'':search,limit:String(exam?20:size),shuffle:'1'});if(favoritesOnly&&!broad)params.set('ids',state.favorites.join(','));const data=await api('questions?'+params);questions=data.questions;if(favoritesOnly&&!broad)questions=questions.filter((q:Question)=>state.favorites.includes(q.id));}
+   if(reviewQuestions){
+const ids=reviewQuestions.slice(0,size).map(q=>q.id);
+const data=await api('questions?'+new URLSearchParams({ids:ids.join(','),limit:String(Math.min(size,100))}));
+questions=data.questions.filter((q:Question)=>ids.includes(q.id));
+}else{const broad=override!==undefined;const params=new URLSearchParams({subject:override??subject,topic:broad?'':topic,level:broad?'':level,q:broad?'':search,limit:String(exam?20:size),shuffle:'1'});if(favoritesOnly&&!broad)params.set('ids',state.favorites.join(','));const data=await api('questions?'+params);questions=data.questions;if(favoritesOnly&&!broad)questions=questions.filter((q:Question)=>state.favorites.includes(q.id));}
    if(!questions.length){notify('Nenhuma questão com esses filtros. Experimente outra matéria ou dificuldade.');return;}
    finalizedRef.current=false;setSession(questions);setPosition(0);setSelected(null);setRevealed(false);setSummary(null);setConfidence('Dúvida');setMode(exam?'exam':'practice');setSeconds(1800);setExamAnswers({});setSessionAttempts([]);setMobile(false);window.scrollTo({top:0,behavior:'smooth'});
   }catch(e){notify((e as Error).message)}finally{setBusy(false)}
@@ -104,9 +108,22 @@ export default function StudyApp(){
  function finishExam(){if(!session||finalizedRef.current)return;finalizedRef.current=true;setModal(null);const answers={...examAnswers};if(question&&selected!==null)answers[question.id]=selected;const rows:Attempt[]=session.filter(q=>answers[q.id]!==undefined).map(q=>({id:crypto.randomUUID(),question:q,selected:answers[q.id],correct:answers[q.id]===q.correctIndex,confidence:'Não informada',date:new Date().toISOString()}));setState(s=>({...s,attempts:[...s.attempts,...rows]}));setSummary({correct:rows.filter(a=>a.correct).length,total:session.length,exam:true,answers:rows});}
  async function install(){if(installEvent){await installEvent.prompt();const choice=await installEvent.userChoice;if(choice.outcome==='accepted')setInstallEvent(null);}else setModal('install');}
  function exportBackup(){const blob=new Blob([JSON.stringify({format:'InssAprovaWeb',version:1,exportedAt:new Date().toISOString(),data:state},null,2)],{type:'application/json'});const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=`InssAprovaWeb-backup-${today}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);notify('Backup exportado. Guarde o arquivo em um lugar seguro.');}
- async function importBackup(file?:File){if(!file)return;try{if(file.size>15000000)throw new Error('O backup deve ter até 15 MB.');const parsed=JSON.parse(await file.text());if(parsed.format!=='InssAprovaWeb'||parsed.version!==1||!Array.isArray(parsed.data?.attempts)||!Array.isArray(parsed.data?.favorites))throw new Error('Esse arquivo não é um backup do InssAprovaWeb.');const data=parsed.data as StudyState;if(data.attempts.length>50000||data.attempts.some(a=>typeof a.id!=='string'||!a.question||!Number.isInteger(a.question.id)||typeof a.question.prompt!=='string'||!Array.isArray(a.question.options)||a.question.options.length<2||!Number.isInteger(a.selected)||a.selected<0||a.selected>=a.question.options.length||!Number.isInteger(a.question.correctIndex)||a.question.correctIndex<0||a.question.correctIndex>=a.question.options.length||!Number.isFinite(Date.parse(a.date))))throw new Error('O backup contém registros inválidos.');const imported=data.attempts.map(a=>({...a,correct:a.correct}));
+ async function importBackup(file?:File){
+if(!file)return;
+const uid=me?.user?.id;
+const key=storageKey;
+try{
+if(!uid||!ready||loadedKey!==key||syncLock.current)
+throw new Error('Conecte sua conta antes de importar o backup.');
+if(file.size>15000000)throw new Error('O backup deve ter até 15 MB.');const parsed=JSON.parse(await file.text());if(parsed.format!=='InssAprovaWeb'||parsed.version!==1||!Array.isArray(parsed.data?.attempts)||!Array.isArray(parsed.data?.favorites))throw new Error('Esse arquivo não é um backup do InssAprovaWeb.');const data=parsed.data as StudyState;if(data.attempts.length>50000||data.attempts.some(a=>typeof a.id!=='string'||!a.question||!Number.isInteger(a.question.id)||typeof a.question.prompt!=='string'||!Array.isArray(a.question.options)||a.question.options.length<2||!Number.isInteger(a.selected)||a.selected<0||a.selected>=a.question.options.length||!Number.isInteger(a.question.correctIndex)||a.question.correctIndex<0||a.question.correctIndex>=a.question.options.length||!Number.isFinite(Date.parse(a.date))))throw new Error('O backup contém registros inválidos.');const imported=data.attempts.map(a=>({...a,correct:a.correct}));
 if(imported.some(a=>typeof a.correct!=='boolean'||!validSyncedAttempt(toSyncedAttempt(a))))throw new Error('O backup contém respostas incompatíveis com a sincronização.');
-setState(s=>({...s,attempts:mergeAttempts(s.attempts,imported),favorites:Array.from(new Set([...s.favorites,...data.favorites.filter(Number.isInteger)]))}));notify('Backup importado e combinado com seu histórico.');}catch(e){notify((e as Error).message)}finally{if(fileRef.current)fileRef.current.value=''}}
+const hydrated=await hydrateSyncedAttempts(uid,imported.map(toSyncedAttempt));
+const ctx=await getFirebase();
+if(ctx?.auth.currentUser?.uid!==uid||accountKeyRef.current!==key)
+throw new Error('A conta foi alterada.');
+if(hydrated.pending>0)
+throw new Error('O backup contém questões indisponíveis para esta conta.');
+setState(s=>accountKeyRef.current!==key?s:({...s,attempts:mergeAttempts(s.attempts,hydrated.attempts),favorites:Array.from(new Set([...s.favorites,...data.favorites.filter(Number.isInteger)]))}));notify('Backup importado e combinado com seu histórico.');}catch(e){notify((e as Error).message)}finally{if(fileRef.current)fileRef.current.value=''}}
  async function loadAdmin(){setBusy(true);try{const data=await api('admin');setAdminData(data);setBillingForm(data.billing);setAmountInput((data.billing.amount/100).toFixed(2).replace('.',','));navigate('admin');}catch(e){notify((e as Error).message)}finally{setBusy(false)}}
  async function purchase(){if(!me?.user){setModal('login');return;}setBusy(true);try{await api('payment/create',{});setPaymentReference('');setPayment(await api('payment'));setModal('payment');await loadMe();}catch(e){notify((e as Error).message)}finally{setBusy(false)}}
  async function copy(text:string){try{await navigator.clipboard.writeText(text);notify('Copiado!');}catch{notify('Selecione o texto para copiar manualmente.')}}
