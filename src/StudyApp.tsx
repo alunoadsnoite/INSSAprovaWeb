@@ -3,6 +3,10 @@ import {useEffect,useRef,useState} from 'react';
 import {Home,BookOpen,ListChecks,BarChart3,CalendarDays,CreditCard,Download,Flame,Check,X,Search,Menu,LogOut,Shield,LockKeyhole,Settings,Copy,Play,CheckCircle2,Bookmark,Timer,RefreshCw,LoaderCircle,FileDown,Globe,Trophy,Zap,Sparkles,Scale,Monitor,Brain,Info,Upload,Target,ChevronDown,GraduationCap} from 'lucide-react';
 import type {Question,Attempt,StudyState,Identity,Billing} from '@/lib/types';
 import catalog from '@/data/catalog.json';
+import {synchronizeProgress} from '@/lib/progress-cloud';
+import {toSyncedAttempt} from '@/lib/progress-sync';
+import {hydrateSyncedAttempts,mergeAttempts} from '@/lib/progress-merge';
+import {getFirebase} from '@/lib/firebase-client';
 import {api,importQuestionBank,watchAccess} from '@/lib/firebase-api';
 const NAV=[{id:'home',label:'Visão geral',icon:Home},{id:'practice',label:'Praticar questões',icon:BookOpen},{id:'errors',label:'Caderno de erros',icon:ListChecks},{id:'results',label:'Meu desempenho',icon:BarChart3},{id:'plan',label:'Plano de estudos',icon:CalendarDays},{id:'access',label:'Meu acesso',icon:CreditCard}];
 const SUBJECTS=['Direito Previdenciário','Português','Direito Administrativo','Direito Constitucional','Ética','Raciocínio Lógico','Informática'];
@@ -22,6 +26,48 @@ export default function StudyApp(){
  const [goalInput,setGoalInput]=useState('30');const [payment,setPayment]=useState<any>(null);const [paymentReference,setPaymentReference]=useState('');const [adminData,setAdminData]=useState<any>(null);const [billingForm,setBillingForm]=useState<Billing|null>(null);const [amountInput,setAmountInput]=useState('');const [approval,setApproval]=useState<any>(null);const [storageWarning,setStorageWarning]=useState(false);const [favoritesOnly,setFavoritesOnly]=useState(false);const bankFileRef=useRef<HTMLInputElement>(null);
  const finalizedRef=useRef(false);const fileRef=useRef<HTMLInputElement>(null);const stateRef=useRef(state);stateRef.current=state;
  const notify=(message:string)=>{setToast(message);};
+ const [syncBusy,setSyncBusy]=useState(false);
+ const syncLock=useRef(false);
+ const accountKeyRef=useRef('');
+ accountKeyRef.current=loadedKey;
+
+ async function syncProgress(){
+   const uid=me?.user?.id;
+   const key='inssaprovaweb-v1-'+uid;
+
+   if(!uid||!ready||loadedKey!==key||syncLock.current||offline)return;
+
+   syncLock.current=true;
+   setSyncBusy(true);
+
+   try{
+     const local=stateRef.current.attempts.map(toSyncedAttempt);
+     const result=await synchronizeProgress(uid,local);
+     const hydrated=await hydrateSyncedAttempts(uid,result.downloaded);
+     const ctx=await getFirebase();
+
+     if(ctx?.auth.currentUser?.uid!==uid||accountKeyRef.current!==key){
+       throw new Error('A conta foi alterada.');
+     }
+
+     setState(current=>({
+       ...current,
+       attempts:mergeAttempts(current.attempts,hydrated.attempts)
+     }));
+
+     notify(
+       `Sincronização concluída. Enviadas: ${result.uploaded}. `+
+       `Recebidas: ${hydrated.attempts.length}. `+
+       `Pendentes: ${hydrated.pending}.`
+     );
+   }catch(e){
+     notify('Sincronização não concluída: '+(e as Error).message);
+   }finally{
+     syncLock.current=false;
+     setSyncBusy(false);
+   }
+ }
+
  const navigate=(id:string)=>{if(session&&mode==='exam'&&!summary){setExitTab(id);setModal('exit');return;}setSession(null);setTab(id);setMobile(false);setSummary(null);};
  async function loadMe(){try{const m=await api('me');setMe(m);return m;}catch(e){notify((e as Error).message);return null;}}
  useEffect(()=>{loadMe();const fn=(e:any)=>{e.preventDefault();setInstallEvent(e)};window.addEventListener('beforeinstallprompt',fn);const connection=()=>setOffline(!navigator.onLine);connection();window.addEventListener('online',connection);window.addEventListener('offline',connection);if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});return()=>{window.removeEventListener('beforeinstallprompt',fn);window.removeEventListener('online',connection);window.removeEventListener('offline',connection)};},[]);
@@ -112,7 +158,16 @@ export default function StudyApp(){
   <section className="card recent-card"><div className="section-heading"><div><h2>Pagamentos e liberações</h2><p>Confira o valor e o nome do pagador no seu banco antes de aprovar.</p></div></div>{adminData?.payments?.length?adminData.payments.map((p:any)=><div className="payment-admin-row" key={p.id}><div><strong>{p.name}</strong><small>{p.email}</small><small>{p.reference?`Dados informados pelo pagador: ${p.reference}`:'Transferência ainda não informada'}</small></div><div><strong>{money(p.amount)}</strong><small>{p.days===0?'Sem prazo':`${p.days} dias`}</small><span className="tag neutral">{p.status==='approved'?'Aprovado':p.status==='rejected'?'Não confirmado':'Aguardando conferência'}</span></div>{p.status==='pending'&&<div className="payment-admin-actions"><button className="button primary" onClick={()=>setApproval(p)}>Conferir e aprovar</button><button className="text-button" onClick={async()=>{try{await api('admin/review',{id:p.id,action:'reject'});await loadAdmin();notify('Solicitação marcada como não confirmada.');}catch(e){notify((e as Error).message)}}}>Não confirmar</button></div>}</div>):<div className="inline-empty"><CreditCard size={28}/><p>As solicitações de acesso aparecerão aqui.</p></div>}</section>
  </>:<>
   <div className="page-heading"><div><span className="eyebrow">SUA PREPARAÇÃO, SEM COMPLICAÇÃO</span><h1>Mais foco para a sua conquista.</h1><p>Acesse o conteúdo completo com sua conta Google e pague por Pix.</p></div>{me?.admin&&<button className="button secondary" onClick={loadAdmin}><Settings size={17}/>Administrar acessos</button>}</div>
-  <div className="access-layout"><section className="card access-card"><span className="tag teal">INSS APROVA COMPLETO</span><h2>Sua preparação<br/>em um só lugar.</h2><p>Questões comentadas, revisão dos erros e uma rotina que faz sentido.</p><ul>{[`${catalog.total.toLocaleString('pt-BR')} questões no banco completo`,'7 disciplinas, com prioridade em Previdenciário','Questões fáceis, médias e difíceis','Caderno de erros e favoritos','Plano de 210 dias e metas ajustáveis','Site instalável no celular e computador'].map(item=><li key={item}><CheckCircle2 size={18}/>{item}</li>)}</ul><div className="price">{me?.access?<><strong>Acesso liberado</strong><span>{me.admin?'Conta do administrador':me.expiresAt===0?'Sem prazo de expiração':me.expiresAt?`Válido até ${new Date(me.expiresAt).toLocaleDateString('pt-BR')}`:''}</span></>:(me?.billing.amount??0)>0?<><strong>{money(me!.billing.amount)}</strong><span>{me!.billing.days===0?'Pagamento único · acesso sem prazo':`Pagamento Pix · ${me!.billing.days} dias de acesso`}</span></>:<><strong>Acesso em preparação</strong><span>Preço e condições serão definidos pelo administrador.</span></>}</div>{me?.access?<button className="button primary full" onClick={()=>navigate('practice')}><BookOpen size={18}/>Ir para minhas questões</button>:<button className="button primary full" disabled={!me?.billing.enabled||busy} onClick={purchase}><CreditCard size={18}/>{me?.pending?'Ver pagamento pendente':'Solicitar acesso por Pix'}</button>}<p className="help-text">O acesso é liberado após a conferência do Pix pelo administrador. A transferência não gera liberação automática.</p></section><div className="right-column"><section className="card account-card"><span className="stat-icon blue"><Globe size={24}/></span><h3>Sua conta</h3>{me?.user?<><strong>{me.user.name}</strong><p>{me.user.email}</p><span className="tag teal">{me.admin?'Administrador':me.access?'Acesso completo':'Demonstração'}</span>{!me.admin&&<button className="text-button" onClick={async()=>{await api('auth/logout',{});await loadMe();notify('Você saiu da conta.')}}><LogOut size={16}/>Sair da conta</button>}</>:<><p>Entre com sua conta Google para vincular a compra e acompanhar sua liberação.</p><button className="button secondary" onClick={()=>setModal('login')}>Entrar com Google</button></>}{!me?.billing.firebaseReady&&<p className="help-text">O login Google será habilitado após conectar este site ao projeto Firebase.</p>}</section><section className="card backup-card"><span className="stat-icon purple"><Download size={23}/></span><h3>Seu histórico é importante.</h3><p>O progresso fica neste navegador. Exporte para guardar ou levar para outro aparelho.</p><button className="button secondary full" onClick={exportBackup}><FileDown size={17}/>Exportar backup</button><button className="text-button" onClick={()=>fileRef.current?.click()}><Upload size={16}/>Importar backup do site</button></section><div className="small-note"><LockKeyhole size={18}/><p>A demonstração tem {catalog.demoCount} questões gratuitas. Seu acesso completo é verificado na sua conta.</p></div></div></div>
+  <div className="access-layout"><section className="card access-card"><span className="tag teal">INSS APROVA COMPLETO</span><h2>Sua preparação<br/>em um só lugar.</h2><p>Questões comentadas, revisão dos erros e uma rotina que faz sentido.</p><ul>{[`${catalog.total.toLocaleString('pt-BR')} questões no banco completo`,'7 disciplinas, com prioridade em Previdenciário','Questões fáceis, médias e difíceis','Caderno de erros e favoritos','Plano de 210 dias e metas ajustáveis','Site instalável no celular e computador'].map(item=><li key={item}><CheckCircle2 size={18}/>{item}</li>)}</ul><div className="price">{me?.access?<><strong>Acesso liberado</strong><span>{me.admin?'Conta do administrador':me.expiresAt===0?'Sem prazo de expiração':me.expiresAt?`Válido até ${new Date(me.expiresAt).toLocaleDateString('pt-BR')}`:''}</span></>:(me?.billing.amount??0)>0?<><strong>{money(me!.billing.amount)}</strong><span>{me!.billing.days===0?'Pagamento único · acesso sem prazo':`Pagamento Pix · ${me!.billing.days} dias de acesso`}</span></>:<><strong>Acesso em preparação</strong><span>Preço e condições serão definidos pelo administrador.</span></>}</div>{me?.access?<button className="button primary full" onClick={()=>navigate('practice')}><BookOpen size={18}/>Ir para minhas questões</button>:<button className="button primary full" disabled={!me?.billing.enabled||busy} onClick={purchase}><CreditCard size={18}/>{me?.pending?'Ver pagamento pendente':'Solicitar acesso por Pix'}</button>}<p className="help-text">O acesso é liberado após a conferência do Pix pelo administrador. A transferência não gera liberação automática.</p></section><div className="right-column"><section className="card account-card"><span className="stat-icon blue"><Globe size={24}/></span><h3>Sua conta</h3>{me?.user?<><strong>{me.user.name}</strong><p>{me.user.email}</p><span className="tag teal">{me.admin?'Administrador':me.access?'Acesso completo':'Demonstração'}</span>{!me.admin&&<button className="text-button" disabled={syncBusy} onClick={async()=>{await api('auth/logout',{});await loadMe();notify('Você saiu da conta.')}}><LogOut size={16}/>Sair da conta</button>}</>:<><p>Entre com sua conta Google para vincular a compra e acompanhar sua liberação.</p><button className="button secondary" onClick={()=>setModal('login')}>Entrar com Google</button></>}{!me?.billing.firebaseReady&&<p className="help-text">O login Google será habilitado após conectar este site ao projeto Firebase.</p>}</section><section className="card backup-card"><span className="stat-icon purple"><Download size={23}/></span><h3>Seu histórico é importante.</h3>
+{me?.user&&<>
+<p>Sincronize suas respostas com o aplicativo Android utilizando a mesma conta Google.</p>
+<button className="button primary full"
+ disabled={syncBusy||offline||!ready||loadedKey!==storageKey||busy}
+ onClick={syncProgress}>
+ <RefreshCw size={18}/>
+ {syncBusy?'Sincronizando...':'Sincronizar agora'}
+</button>
+</>}<p>Seu progresso é salvo neste navegador. Você também pode sincronizar ou exportar um backup.</p><button className="button secondary full" onClick={exportBackup}><FileDown size={17}/>Exportar backup</button><button className="text-button" onClick={()=>fileRef.current?.click()}><Upload size={16}/>Importar backup do site</button></section><div className="small-note"><LockKeyhole size={18}/><p>A demonstração tem {catalog.demoCount} questões gratuitas. Seu acesso completo é verificado na sua conta.</p></div></div></div>
  </>}
  <footer className="footer"><span><BookOpen size={15}/>InssAprovaWeb</span><p>Estudos independentes. Sem vínculo com o INSS ou com o Governo Federal.</p><button onClick={()=>setModal('about')}>Sobre e privacidade</button></footer>
  </main></div>

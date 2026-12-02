@@ -86,3 +86,42 @@ export function watchAccess(uid:string,onChange:()=>void){
  }).catch(console.warn);
  return ()=>{stopped=true;unsubscribe?.();};
 }
+
+export async function resolveSyncedQuestions(
+  uid: string,
+  ids: number[]
+): Promise<Map<number, Question>> {
+  const ctx = await getFirebase();
+
+  if (!ctx) {
+    throw new Error('Firebase indisponível.');
+  }
+
+  const user = needUser(ctx);
+
+  if (user.uid !== uid) {
+    throw new Error('Conta não autorizada.');
+  }
+
+  const identity = await current(ctx);
+
+  if (ctx.auth.currentUser?.uid !== uid) {
+    throw new Error('A conta foi alterada.');
+  }
+
+  const rows: Question[] = identity.access
+    ? await paidBank(ctx)
+    : demo;
+
+  if (ctx.auth.currentUser?.uid !== uid) {
+    throw new Error('A conta foi alterada.');
+  }
+
+  const requested = new Set(ids);
+
+  return new Map(
+    rows
+      .filter(q => requested.has(q.id))
+      .map(q => [q.id, q])
+  );
+}
