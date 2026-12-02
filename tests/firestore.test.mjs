@@ -113,3 +113,44 @@ test('Sync: progress does not unlock paid question bank',async()=>{
  await assertFails(getDoc(doc(db,'questionPacks','pack')));
 });
 
+
+test('Sync: invalid identifier is rejected', async()=>{
+ const db=buyer();
+ const invalidId='--------------------------------';
+ await assertFails(setDoc(
+  doc(db,'users','buyer','attempts',invalidId),
+  {...attempt,syncId:invalidId}
+ ));
+});
+
+test('Sync: numeric limits are enforced', async()=>{
+ const db=buyer();
+ for(const patch of [
+  {questionId:2147483648},
+  {createdAt:8640000000000001},
+  {durationMillis:9007199254740992},
+  {confidence:1.5}
+ ]){
+  await assertFails(setDoc(
+   attemptRef(db),{...attempt,...patch}
+  ));
+ }
+});
+
+test('Sync: question content cannot be uploaded', async()=>{
+ const db=buyer();
+ await assertFails(setDoc(
+  attemptRef(db),
+  {...attempt,prompt:'Texto da questão'}
+ ));
+});
+
+test('Sync: legacy Android identifiers are accepted', async()=>{
+ const db=buyer();
+ const legacyId='1234567890abcdef1234567890abcdef';
+ await assertSucceeds(setDoc(
+  doc(db,'users','buyer','attempts',legacyId),
+  {...attempt,syncId:legacyId}
+ ));
+});
+
