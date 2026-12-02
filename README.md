@@ -33,7 +33,7 @@ Selecione o projeto real que você criou na sua conta. A publicação inclui ape
 
 1. Abra o endereço publicado e entre com a conta Google do proprietário: `valdenor.tavares@gmail.com`.
 2. Abra **Administrar acessos**. O acesso administrativo é protegido pelas regras do Firestore, com e-mail verificado e login Google. Não basta digitar um e-mail no navegador.
-3. Em **Banco protegido de questões**, importe `seed/questions.json` deste pacote. As 11.481 questões são distribuídas em 80 documentos protegidos, reduzindo leituras do Firestore. O arquivo completo não é publicado como arquivo estático.
+3. Em **Banco protegido de questões**, importe `seed/questions.json` deste pacote. As 11.614 questões são distribuídas em 81 documentos protegidos, reduzindo leituras do Firestore. O arquivo completo não é publicado como arquivo estático.
 4. Configure a chave Pix, recebedor e cidade. O preço é fixo: R$ 20,00 em pagamento único, sem vencimento.
 5. Teste o fluxo com outra conta Google. Apenas depois habilite **Abrir vendas**.
 6. Confira cada transferência no seu banco antes de aprovar o pedido. Informar um identificador de Pix não libera o acesso automaticamente.
@@ -46,7 +46,7 @@ Selecione o projeto real que você criou na sua conta. A publicação inclui ape
 - Histórico de estudo e favoritos ficam no navegador, separados por conta; backup JSON permite transferi-los entre aparelhos.
 - As regras verificam autorizações no Firestore. Alterar a interface local não permite baixar o banco de uma conta sem acesso.
 - Conteúdo já entregue a um comprador pode ser copiado por ele; não há promessa de DRM.
-- A primeira carga do banco completo pode usar cerca de 80 leituras de documentos, além das verificações de conta. O cache por conta evita baixar tudo a cada sessão. Cotas gratuitas de tráfego, armazenamento e operações continuam valendo; não há garantia de disponibilidade ilimitada.
+- A primeira carga do banco completo pode usar cerca de 81 leituras de documentos, além das verificações de conta. O cache por conta evita baixar tudo a cada sessão. Cotas gratuitas de tráfego, armazenamento e operações continuam valendo; não há garantia de disponibilidade ilimitada.
 - Instalação pela tela inicial é suportada por manifesto, ícones e service worker. O carregamento de novas questões e a validação de acesso dependem da conexão.
 
 ## Testes
@@ -74,7 +74,7 @@ Execute `npm test`, `npm run test:rules` e `npm run build` antes de `npm run dep
 - Pagamento único de R$ 20 via Pix.
 - Confirmação sem envio de comprovante.
 - Liberação automática após aprovação administrativa.
-- Banco protegido com 11.481 questões.
+- Banco protegido com 11.614 questões.
 - 19 testes automatizados aprovados.
 
 **Acesse:** https://inssaprovaweb.web.app
