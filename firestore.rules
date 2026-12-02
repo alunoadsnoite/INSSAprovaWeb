@@ -46,18 +46,20 @@ service cloud.firestore {
     'createdAt','durationMillis','confidence'
    ])
    && d.syncId == syncId
-   && syncId.matches('^[a-f0-9-]{32,36}$')
+   && syncId.matches('^([a-f0-9]{32}|[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})$')
    && d.questionId is int
    && d.questionId > 0
+   && d.questionId <= 2147483647
    && d.selectedIndex is int
    && d.selectedIndex >= 0
    && d.selectedIndex <= 9
    && d.correct is bool
    && d.createdAt is int
    && d.createdAt > 0
+   && d.createdAt <= 8640000000000000
    && (d.durationMillis == null ||
-       (d.durationMillis is int && d.durationMillis >= 0))
-   && (d.confidence == null || d.confidence in [1,2,3]);
+       (d.durationMillis is int && d.durationMillis >= 0 && d.durationMillis <= 9007199254740991))
+   && (d.confidence == null || (d.confidence is int && d.confidence in [1,2,3]));
   }
 
   match /users/{uid}/attempts/{syncId} {
