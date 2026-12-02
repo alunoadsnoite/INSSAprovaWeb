@@ -38,3 +38,78 @@ test('Buyer can submit payer name without a receipt',async()=>{
  }));
  await assertFails(getDoc(doc(db,'questionPacks','pack')));
 });
+
+const syncId = '12345678-abcd-4321-abcd-123456789abc';
+
+const attempt = {
+ syncId,
+ questionId: 1,
+ selectedIndex: 0,
+ correct: true,
+ createdAt: 1796200000000,
+ durationMillis: 15000,
+ confidence: 1
+};
+
+const attemptRef = db =>
+ doc(db,'users','buyer','attempts',syncId);
+
+test('Sync: user can save and read own progress',async()=>{
+ const db=buyer();
+ await assertSucceeds(setDoc(attemptRef(db),attempt));
+ const snap=await assertSucceeds(getDoc(attemptRef(db)));
+ assert.deepEqual(snap.data(),attempt);
+});
+
+test('Sync: repeated upload does not duplicate attempts',async()=>{
+ const db=buyer();
+ await assertSucceeds(setDoc(attemptRef(db),attempt));
+ await assertSucceeds(setDoc(attemptRef(db),attempt));
+ const snap=await getDocs(collection(db,'users','buyer','attempts'));
+ assert.equal(snap.size,1);
+});
+
+test('Sync: existing attempt cannot be modified',async()=>{
+ const db=buyer();
+ await setDoc(attemptRef(db),attempt);
+ await assertFails(updateDoc(attemptRef(db),{correct:false}));
+});
+
+test('Sync: another user cannot access progress',async()=>{
+ await setDoc(attemptRef(buyer()),attempt);
+ const db=env.authenticatedContext(
+  'stranger',claims('outro@gmail.com')
+ ).firestore();
+ await assertFails(getDoc(attemptRef(db)));
+ await assertFails(getDocs(collection(db,'users','buyer','attempts')));
+ await assertFails(setDoc(attemptRef(db),attempt));
+});
+
+test('Sync: administrator cannot access private progress',async()=>{
+ await setDoc(attemptRef(buyer()),attempt);
+ await assertFails(getDoc(attemptRef(owner())));
+ await assertFails(getDocs(collection(owner(),'users','buyer','attempts')));
+});
+
+test('Sync: anonymous access is blocked',async()=>{
+ await setDoc(attemptRef(buyer()),attempt);
+ const db=env.unauthenticatedContext().firestore();
+ await assertFails(getDoc(attemptRef(db)));
+ await assertFails(setDoc(attemptRef(db),attempt));
+});
+
+test('Sync: malformed attempts are rejected',async()=>{
+ const db=buyer();
+ await assertFails(setDoc(attemptRef(db),{...attempt,questionId:-1}));
+ await assertFails(setDoc(attemptRef(db),{...attempt,confidence:9}));
+ await assertFails(setDoc(attemptRef(db),{...attempt,selectedIndex:-1}));
+ await assertFails(setDoc(attemptRef(db),{...attempt,correct:'true'}));
+ await assertFails(setDoc(attemptRef(db),{...attempt,admin:true}));
+});
+
+test('Sync: progress does not unlock paid question bank',async()=>{
+ const db=buyer();
+ await assertSucceeds(setDoc(attemptRef(db),attempt));
+ await assertFails(getDoc(doc(db,'questionPacks','pack')));
+});
+

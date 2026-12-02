@@ -35,6 +35,45 @@ service cloud.firestore {
    allow create, update: if admin() && request.resource.data.keys().hasOnly(['version','subject','index','count','questionsJSON']) && request.resource.data.version is string && request.resource.data.version.matches('^[a-f0-9]{64}$') && request.resource.data.subject is string && request.resource.data.index is int && request.resource.data.count is int && request.resource.data.count > 0 && request.resource.data.count <= 150 && request.resource.data.questionsJSON is string && request.resource.data.questionsJSON.size() <= 850000;
    allow delete: if admin();
   }
+
+  function validAttempt(d, syncId) {
+   return d.keys().hasAll([
+    'syncId','questionId','selectedIndex','correct',
+    'createdAt','durationMillis','confidence'
+   ])
+   && d.keys().hasOnly([
+    'syncId','questionId','selectedIndex','correct',
+    'createdAt','durationMillis','confidence'
+   ])
+   && d.syncId == syncId
+   && syncId.matches('^[a-f0-9-]{32,36}$')
+   && d.questionId is int
+   && d.questionId > 0
+   && d.selectedIndex is int
+   && d.selectedIndex >= 0
+   && d.selectedIndex <= 9
+   && d.correct is bool
+   && d.createdAt is int
+   && d.createdAt > 0
+   && (d.durationMillis == null ||
+       (d.durationMillis is int && d.durationMillis >= 0))
+   && (d.confidence == null || d.confidence in [1,2,3]);
+  }
+
+  match /users/{uid}/attempts/{syncId} {
+   allow get, list: if signedIn() && request.auth.uid == uid;
+
+   allow create: if signedIn()
+    && request.auth.uid == uid
+    && validAttempt(request.resource.data, syncId);
+
+   allow update: if signedIn()
+    && request.auth.uid == uid
+    && request.resource.data == resource.data;
+
+   allow delete: if false;
+  }
+
   match /{document=**}{allow read, write: if false;}
  }
 }
