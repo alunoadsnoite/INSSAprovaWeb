@@ -175049,5 +175049,1335 @@
     "explanation": "O art. 201 original já indicava que os planos de previdência social atenderiam mediante contribuição. O art. 40 original disciplinava a aposentadoria dos servidores e não trazia a mesma formulação expressa. O caráter contributivo dos regimes próprios foi explicitado pela EC nº 20/1998.",
     "legalReference": "Constituição de 1988, redação original dos arts. 40 e 201. EC nº 20/1998, art. 1º.",
     "source": "Instituto Consulplan · Provas 2025 · Niterói Prev, Técnico Previdenciário, tipo 1 branca · questão 76, p. 20 · adaptação comentada, gabarito pós-recurso"
+  },
+  {
+    "id": 2100301,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "prompt": "Em uma instituição pública, as solicitações de melhoria são classificadas por prioridade. Define-se o conjunto Sₙ como o conjunto de todas as solicitações classificadas com prioridade até n, sendo n um número natural maior que zero e sendo a prioridade 1 a mais alta. Sejam S₁ e S₃ conjuntos não vazios, com quantidades distintas de elementos. Nesse caso, S₁ − S₃ é um conjunto não vazio.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "S₁ só contém solicitações de prioridade 1. Como todas elas também pertencem a S₃, tem-se S₁ ⊆ S₃ e S₁ − S₃ = ∅.",
+    "source": "Estratégia Concursos · rodada 01 2025 gab (29/06/2025) · questão 48, p. 16 do PDF · adaptação, gabarito preliminar conferido por resolução"
+  },
+  {
+    "id": 2100302,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "prompt": "Um cliente acompanhou o preço de um produto antes da promoção do Dia dos Pais. O preço era R$ 560,00 em junho, R$ 600,00 em julho e R$ 640,00 na véspera da promoção em agosto. Para pagar menos na promoção do que pagaria em junho, o desconto sobre o preço da véspera deve superar 12,5%.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Um desconto de 12,5% sobre R$ 640,00 reduz o preço em R$ 80,00 e o iguala ao preço de junho. Para pagar menos de R$ 560,00, o desconto deve superar 12,5%.",
+    "source": "Estratégia Concursos · rodada 01 gab 2023 (22/10/2023) · questão 47, p. 14 do PDF · adaptação, gabarito preliminar conferido por resolução"
+  },
+  {
+    "id": 2100303,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "prompt": "Sejam A = {x ∈ ℤ | 0 ≤ x ≤ 10} e B = {x ∈ ℤ | x é par e 4 ≤ x ≤ 12}. Então, a diferença simétrica entre A e B contém exatamente 7 elementos.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A diferença simétrica reúne {0, 1, 2, 3, 5, 7, 9}, exclusivos de A, e {12}, exclusivo de B. São oito elementos.",
+    "source": "Estratégia Concursos · rodada 02 2025 (13/07/2025) · questão 47, p. 16 do PDF · adaptação, gabarito preliminar conferido por resolução"
+  },
+  {
+    "id": 2100304,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "prompt": "Em uma empresa com 400 funcionários, 60% dos homens e 40% das mulheres participaram de um curso de capacitação. Sabendo que os homens representam 55% do total de funcionários, a porcentagem do total de funcionários que participou do curso foi inferior a 50%.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Participaram 60% de 220 homens, ou 132, e 40% de 180 mulheres, ou 72. Os 204 participantes correspondem a 51% dos 400 funcionários.",
+    "source": "Estratégia Concursos · rodada 02 2025 (13/07/2025) · questão 48, p. 16 do PDF · adaptação, gabarito preliminar conferido por resolução"
+  },
+  {
+    "id": 2100305,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "prompt": "Um investimento perde 60% do seu valor. Para que o valor seja totalmente recuperado, é necessário que o novo capital cresça 150%.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Após a perda restam 40% do capital original. Para recuperar os 60% perdidos, o aumento em relação ao saldo precisa ser de 60 ÷ 40 = 1,5, ou 150%.",
+    "source": "Estratégia Concursos · rodada 02 gab 2023 (05/11/2023) · questão 46, p. 13 do PDF · adaptação, gabarito preliminar conferido por resolução"
+  },
+  {
+    "id": 2100306,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "prompt": "Se A, B e C são conjuntos quaisquer e A ⊆ B, então A ∪ (B ∩ C) = B ∩ (A ∪ C).",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Pela distributividade, B ∩ (A ∪ C) = (B ∩ A) ∪ (B ∩ C). Como A ⊆ B, vale B ∩ A = A, o que produz a identidade.",
+    "source": "Estratégia Concursos · rodada 05 gab (02/08/2026) · questão 47, p. 17 do PDF · adaptação, gabarito preliminar conferido por resolução"
+  },
+  {
+    "id": 2100307,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "prompt": "Em determinado órgão, o percentual de processos com pendência documental passou de 24% para 18% após a adoção de novos procedimentos de conferência. Nessa situação, houve redução de 6 pontos percentuais e redução relativa de 25% na proporção de processos com pendência.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A diferença é de 24 − 18 = 6 pontos percentuais. Em relação à taxa anterior, a redução é de 6 ÷ 24 = 25%.",
+    "source": "Estratégia Concursos · rodada 06 gab (06/09/2026) · questão 46, p. 15 do PDF · adaptação, gabarito preliminar conferido por resolução"
+  },
+  {
+    "id": 2100308,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "prompt": "Em uma pesquisa com 600 usuários, 320 utilizavam o sistema A, 280 utilizavam o sistema B e 240 utilizavam o sistema C. Ainda, 150 utilizavam A e B, 120 utilizavam A e C, 100 utilizavam B e C, e 60 utilizavam os três. Nessa situação, menos de 46% dos usuários utilizavam exatamente um dos três sistemas.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Usavam somente A 320 − 150 − 120 + 60 = 110 pessoas. Somente B tinha 90 e somente C tinha 80. São 280 em 600, cerca de 46,67%.",
+    "source": "Estratégia Concursos · rodada 06 gab (06/09/2026) · questão 47, p. 15 do PDF · adaptação, gabarito preliminar conferido por resolução"
+  },
+  {
+    "id": 2100309,
+    "subject": "Raciocínio Lógico",
+    "topic": "Equivalências e negações lógicas",
+    "prompt": "Considere a proposição ∀x(P(x) → Q(x)). A negação lógica dessa proposição é ∃x(¬P(x) ∧ ¬Q(x)).",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Para refutar a regra universal, basta um exemplo em que P(x) seja verdadeira e Q(x) seja falsa. A negação é ∃x(P(x) ∧ ¬Q(x)).",
+    "source": "Estratégia Concursos · simulado 10 gab (22/02/2026) · questão 18, p. 7 do PDF · adaptação, gabarito conferido por resolução"
+  },
+  {
+    "id": 2100310,
+    "subject": "Raciocínio Lógico",
+    "topic": "Equivalências e negações lógicas",
+    "prompt": "A proposição ∀x ∃y R(x,y) é equivalente a ∃y ∀x R(x,y).",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Na primeira proposição, y pode depender de x. Na segunda, um mesmo y precisa servir para todos os x. Por exemplo, nos inteiros, a relação y = x satisfaz a primeira proposição, mas não a segunda.",
+    "source": "Estratégia Concursos · simulado 10 gab (22/02/2026) · questão 19, p. 7 do PDF · adaptação, gabarito conferido por resolução"
+  },
+  {
+    "id": 2100311,
+    "subject": "Raciocínio Lógico",
+    "topic": "Análise combinatória e probabilidade",
+    "prompt": "Uma comissão será formada com três servidores dentre quatro técnicos e três analistas. O número de comissões com pelo menos dois analistas é igual a 13.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Com dois analistas e um técnico há C(3, 2) × C(4, 1) = 12 comissões. Com três analistas há uma. O total é 13.",
+    "source": "Estratégia Concursos · simulado 10 gab (22/02/2026) · questão 20, p. 7 do PDF · adaptação, gabarito conferido por resolução"
+  },
+  {
+    "id": 2100312,
+    "subject": "Raciocínio Lógico",
+    "topic": "Estruturas lógicas e tabela-verdade",
+    "prompt": "Em uma atividade de capacitação de técnicos do Seguro Social, foram consideradas as proposições simples P e Q. A proposição composta [(¬P) ↔ (¬Q)] → [(¬P) → Q] é verdadeira para toda atribuição de valores lógicos a P e Q.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Se P e Q forem falsas, o antecedente é verdadeiro, pois ¬P e ¬Q são verdadeiras. O consequente é falso, pois ¬P é verdadeira e Q é falsa. Nessa linha a expressão toda é falsa.",
+    "source": "Estratégia Concursos · simulado 11 gab (05/07/2026) · questão 18, p. 8 do PDF · adaptação, gabarito conferido por resolução"
+  },
+  {
+    "id": 2100313,
+    "subject": "Português",
+    "topic": "Sintaxe e classes de palavras",
+    "prompt": "Em “Os entes que estão de fora”, a forma verbal “estão” concorda diretamente com seu sujeito sintático, o substantivo “entes”.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Na oração relativa “que estão de fora”, o sujeito é o pronome relativo “que”. Ele retoma “entes”, o que explica a flexão no plural.",
+    "source": "Estratégia Concursos · simulado 02 gab (02/11/2024) · questão 8, p. 5 do PDF · adaptação com resolução própria"
+  },
+  {
+    "id": 2100314,
+    "subject": "Raciocínio Lógico",
+    "topic": "Estruturas lógicas e tabela-verdade",
+    "prompt": "Sendo P, Q e R proposições simples, a expressão [(P ∨ Q) ∧ R] → [(¬P ∧ ¬Q) ∨ R] é uma tautologia.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Quando o antecedente é verdadeiro, R é verdadeira e torna verdadeira a disjunção do consequente. Se o antecedente é falso, a condicional também é verdadeira.",
+    "source": "Estratégia Concursos · simulado 02 gab (02/11/2024) · questão 20, p. 8 do PDF · adaptação com resolução própria"
+  },
+  {
+    "id": 2100315,
+    "subject": "Raciocínio Lógico",
+    "topic": "Equivalências e negações lógicas",
+    "prompt": "A expressão ¬(P ∧ Q) ↔ (P → ¬Q) é uma tautologia.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Pela lei de De Morgan, ¬(P ∧ Q) equivale a ¬P ∨ ¬Q. A condicional P → ¬Q equivale à mesma disjunção. A bicondicional entre expressões equivalentes é sempre verdadeira.",
+    "source": "Estratégia Concursos · simulado 06 gab (30/03/2025) · questão 21, p. 8 do PDF · adaptação com resolução própria"
+  },
+  {
+    "id": 2100316,
+    "subject": "Raciocínio Lógico",
+    "topic": "Estruturas lógicas e tabela-verdade",
+    "prompt": "Para (P ∨ Q) → (¬Q ∧ R), tomadas as linhas na ordem VVV, VVF, VFV, VFF, FVV, FVF, FFV e FFF, a coluna final é F, F, V, F, F, V, V, V.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Em FVF, P ∨ Q é verdadeira e ¬Q ∧ R é falsa, de modo que a condicional é falsa. A sequência correta tem F, e não V, na sexta linha.",
+    "source": "Estratégia Concursos · rodada 06 gab (06/09/2026) · questão 45, p. 15 do PDF · adaptação com resolução própria"
+  },
+  {
+    "id": 2100317,
+    "subject": "Raciocínio Lógico",
+    "topic": "Lógica de argumentação e diagramas lógicos",
+    "prompt": "É verdadeira a proposição “O técnico não verificou o sistema, mas, se houver uma falha, ele será reparado imediatamente”. Sabendo que o sistema não foi reparado imediatamente, conclui-se que o técnico não verificou o sistema e que não houve falha.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A primeira parte da conjunção já estabelece que o técnico não verificou o sistema. Pela contraposição da condicional, a ausência de reparo imediato implica ausência de falha.",
+    "source": "Estratégia Concursos · simulado 08 gab (25/05/2025) · questão 17, p. 8 do PDF · adaptação com resolução própria"
+  },
+  {
+    "id": 2100318,
+    "subject": "Raciocínio Lógico",
+    "topic": "Estruturas lógicas e tabela-verdade",
+    "prompt": "A proposição (P ∨ Q) → (Q ∨ P) é uma tautologia.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A disjunção é comutativa. Portanto, as duas expressões sempre têm o mesmo valor lógico e a condicional nunca tem antecedente verdadeiro com consequente falso.",
+    "source": "Estratégia Concursos · rodada 02 2025 (13/07/2025) · questão 46, p. 16 do PDF · adaptação com resolução própria"
+  },
+  {
+    "id": 2100319,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "prompt": "Em uma amostra de 2.000 requerimentos, 18% apresentaram pendência documental. Após a triagem, houve redução relativa de 35% nas pendências. Ao final, mais de 88% dos requerimentos estavam sem pendência.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Havia 360 requerimentos com pendência. Após a redução, restaram 360 × 0,65 = 234, ou 11,7% do total. Assim, 88,3% estavam sem pendência.",
+    "source": "Estratégia Concursos · rodada 04 gab (28/06/2026) · questão 45, p. 15 do PDF · adaptação com resolução própria"
+  },
+  {
+    "id": 2100320,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "prompt": "O valor mensal de um serviço foi reajustado em 20%. Depois, concedeu-se um desconto de 15% sobre o valor reajustado. O preço final ficou 2% acima do inicial.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Os percentuais incidem sobre bases diferentes. Aplicando sucessivamente os fatores, o preço final é 1,20 × 0,85 = 1,02 vez o preço inicial.",
+    "source": "Estratégia Concursos · rodada 05 gab (02/08/2026) · questão 46, p. 16 do PDF · adaptação com resolução própria"
+  },
+  {
+    "id": 2100321,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "prompt": "Em uma unidade administrativa, 35% dos 2.000 processos são eletrônicos e os demais são físicos. Entre os eletrônicos, 18% têm pendência documental. Entre os físicos, esse percentual é de 9%. Mais da metade dos processos com pendência são eletrônicos.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Os eletrônicos têm 700 × 18% = 126 pendências. Os físicos têm 1.300 × 9% = 117. Como 126 é maior que 117, mais da metade dos processos com pendência são eletrônicos.",
+    "source": "Estratégia Concursos · rodada 05 gab (02/08/2026) · questão 49, p. 17 do PDF · adaptação com resolução própria"
+  },
+  {
+    "id": 2100322,
+    "subject": "Ética",
+    "topic": "Código de Ética · Decreto 1.171/1994",
+    "prompt": "Para fins de apuração do comprometimento ético no Poder Executivo Federal, o conceito de servidor público do Decreto nº 1.171/1994 abrange apenas quem presta serviços de natureza permanente.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O Código de Ética abrange também serviços temporários ou excepcionais e pode alcançar quem atua sem retribuição financeira, nas condições previstas no próprio decreto.",
+    "source": "Estratégia Concursos · rodada 02 gab 2023 (05/11/2023) · questão 19, p. 8 do PDF · adaptação com resolução própria",
+    "legalReference": "Decreto nº 1.171/1994, Anexo, Capítulo II, inciso XXIV."
+  },
+  {
+    "id": 2100323,
+    "subject": "Direito Previdenciário",
+    "topic": "Seguridade Social: origem, evolução e princípios",
+    "prompt": "A seguridade social é um conjunto integrado de ações do poder público e da sociedade destinado a garantir direitos relativos à saúde, à previdência, à educação e à assistência social.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A Constituição define três áreas da seguridade social: saúde, previdência e assistência social. A inclusão de educação na enumeração torna a assertiva errada.",
+    "source": "Estratégia Concursos · simulado 05 gab (02/02/2025) · questão 42, p. 14 do PDF · adaptação com resolução própria",
+    "legalReference": "Constituição Federal, art. 194, caput."
+  },
+  {
+    "id": 2100324,
+    "subject": "Português",
+    "topic": "Regência verbal e nominal e crase",
+    "prompt": "Em “Os órgãos públicos têm sido convocados a desempenhar seu papel”, a substituição da preposição “a” por “para” mantém a correção gramatical e o sentido.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "As construções “convocados a desempenhar” e “convocados para desempenhar” são admitidas. No trecho, ambas introduzem a ação para a qual os órgãos foram convocados.",
+    "source": "CEBRASPE · 2026 · Técnico Administrativo (TCE RN) · Estratégia Concursos, Língua Portuguesa para o INSS, p. 45 do PDF · questão 4002516635 · adaptação com resolução própria"
+  },
+  {
+    "id": 2100325,
+    "subject": "Português",
+    "topic": "Pontuação",
+    "prompt": "Em “A formulação de comparações surpreendentes e, ao mesmo tempo, apropriadas dá mostras de um entendimento profundo”, pode-se inserir uma vírgula logo após “apropriadas” sem prejuízo da correção gramatical.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O sujeito é “a formulação de comparações surpreendentes e, ao mesmo tempo, apropriadas”. A vírgula depois de “apropriadas” separaria esse sujeito do verbo “dá”. As duas vírgulas já presentes isolam a expressão intercalada “ao mesmo tempo”.",
+    "source": "CEBRASPE · 2026 · Analista Administrativo - Ciências Contábeis (TCE RN) · Estratégia Concursos, Língua Portuguesa para o INSS, p. 90 do PDF · questão 4002512739 · adaptação com resolução própria"
+  },
+  {
+    "id": 2100326,
+    "subject": "Português",
+    "topic": "Sintaxe e classes de palavras",
+    "prompt": "Em “Chimpanzés nascidos em cativeiro gritam aterrorizados” e “A linha comum é óbvia”, os termos “aterrorizados” e “óbvia” exercem a mesma função sintática.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ambos são predicativos do sujeito. “Aterrorizados” caracteriza os chimpanzés durante a ação de gritar, e “óbvia” atribui uma propriedade à linha comum por meio do verbo de ligação.",
+    "source": "CEBRASPE · 2026 · Técnico Legislativo - Policial Legislativo Federal (CD) · Estratégia Concursos, Língua Portuguesa para o INSS, p. 96 do PDF · questão 4002527837 · adaptação com resolução própria"
+  },
+  {
+    "id": 2100327,
+    "subject": "Português",
+    "topic": "Concordância verbal e nominal",
+    "prompt": "Em “A realidade do mundo e do ser se torna”, o verbo pode ir para o plural para concordar com os elementos coordenados “do mundo” e “do ser”.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O núcleo do sujeito é o substantivo singular “realidade”. A coordenação ocorre entre “do mundo” e “do ser”, termos subordinados a esse núcleo. O verbo permanece no singular.",
+    "source": "CEBRASPE · 2026 · Instituto Rio Branco Terceiro Secretário da Carreira de Diplomata (IRBR) · Estratégia Concursos, Língua Portuguesa para o INSS, p. 112 do PDF · questão 4002498061 · adaptação com resolução própria"
+  },
+  {
+    "id": 2100328,
+    "subject": "Português",
+    "topic": "Concordância verbal e nominal",
+    "prompt": "Em “É cada vez mais explícito que a segurança alimentar é um elemento importante”, seria correto flexionar “explícito” para concordar com “a segurança alimentar”.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O sujeito da oração principal é a oração inteira “que a segurança alimentar é um elemento importante”. A expressão “a segurança alimentar” é sujeito apenas dentro da oração subordinada. O predicativo da oração principal permanece no masculino singular.",
+    "source": "CEBRASPE · 2026 · Profissional de Nível Superior - Administração (ANSA) · Estratégia Concursos, Língua Portuguesa para o INSS, p. 114 do PDF · questão 4002621834 · adaptação com resolução própria"
+  },
+  {
+    "id": 2100329,
+    "subject": "Português",
+    "topic": "Regência verbal e nominal e crase",
+    "prompt": "Em “Os entrevistados associaram o saber à prática profissional”, o emprego do acento indicativo de crase é facultativo.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "No trecho, “associar” rege a preposição “a” antes do segundo complemento. Ela se funde com o artigo feminino definido de “a prática profissional”. Por isso, a grafia “à” é exigida nessa construção.",
+    "source": "CEBRASPE · 2026 · Técnico Universitário de Suporte - Assistente Administrativo (UDESC) · Estratégia Concursos, Língua Portuguesa para o INSS, p. 124 do PDF · questão 4002503789 · adaptação com resolução própria"
+  },
+  {
+    "id": 2100330,
+    "subject": "Português",
+    "topic": "Ortografia e acentuação",
+    "prompt": "Os vocábulos “experiência”, “usuário”, “conteúdo” e “audiência” recebem acento pela mesma regra.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Em “conteúdo”, o “u” tônico forma hiato e é acentuado por essa razão. Em “experiência”, “usuário” e “audiência”, a justificativa usual é a terminação em ditongo oral das paroxítonas.",
+    "source": "CEBRASPE · 2026 · Especialista em Gestão de Telecomunicações - Advogado (TELEBRAS) · Estratégia Concursos, Língua Portuguesa para o INSS, p. 148 do PDF · questão 4002447028 · adaptação com resolução própria"
+  },
+  {
+    "id": 2100331,
+    "subject": "Direito Previdenciário",
+    "topic": "Seguridade Social: origem, evolução e princípios",
+    "prompt": "A alteração de 2023 na Lei Orgânica da Saúde ampliou o direito da mulher a acompanhante em atendimentos realizados tanto em serviços públicos quanto em serviços privados.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A Lei nº 14.737/2023 estendeu a garantia a consultas, exames e procedimentos em unidades públicas ou privadas. A acompanhante ou o acompanhante deve ser maior de idade, e a regra geral dispensa comunicação prévia.",
+    "legalReference": "Lei nº 8.080/1990, art. 19-J, caput, na redação da Lei nº 14.737/2023.",
+    "source": "Estratégia Concursos · 300 Questões de Direito Previdenciário, p. 337 do PDF · questão complementar 1 · adaptação com revisão legal"
+  },
+  {
+    "id": 2100332,
+    "subject": "Direito Previdenciário",
+    "topic": "Aposentadoria da pessoa com deficiência",
+    "prompt": "A renda mensal da aposentadoria da pessoa com deficiência no RGPS é limitada a 70% do salário de benefício, com o percentual definido conforme o grau da deficiência.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Na aposentadoria por tempo de contribuição, o coeficiente é de 100%. Na modalidade por idade, parte-se de 70% e acrescenta-se 1 ponto percentual por grupo de 12 contribuições mensais, com acréscimo máximo de 30 pontos.",
+    "legalReference": "Lei Complementar nº 142/2013, art. 8º, I e II.",
+    "source": "Estratégia Concursos · 300 Questões de Direito Previdenciário, p. 355 do PDF · questão complementar 31 · adaptação com revisão legal"
+  },
+  {
+    "id": 2100333,
+    "subject": "Direito Previdenciário",
+    "topic": "Segurados Obrigatórios e Facultativos",
+    "prompt": "Contrato de arrendamento, de parceria ou de comodato rural pode servir de documento complementar na comprovação do exercício de atividade rural.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O art. 106 inclui esses contratos entre os documentos que complementam a autodeclaração e o cadastro previstos para comprovação da atividade rural.",
+    "legalReference": "Lei nº 8.213/1991, art. 106, caput e II.",
+    "source": "Estratégia Concursos · 300 Questões de Direito Previdenciário, p. 181 do PDF · questão 4002074204 · Técnico do Seguro Social (INSS) · adaptação com revisão legal"
+  },
+  {
+    "id": 2100334,
+    "subject": "Direito Administrativo",
+    "topic": "Princípios da Administração Pública",
+    "prompt": "Mesmo quando os requisitos legais para a transação estão presentes e ela é menos onerosa e mais favorável ao interesse coletivo, a Administração não pode solucionar o litígio por concessões recíprocas, em razão da indisponibilidade do interesse público.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A indisponibilidade exige que a Administração proteja o interesse público. Dentro dos limites legais, uma solução consensual que realize esse interesse de modo mais eficiente é compatível com o princípio.",
+    "source": "Estratégia Concursos · rodada 06 gab (06/09/2026) · questão 30, p. 11 do PDF · adaptação com resolução própria",
+    "legalReference": "LINDB, art. 26. Lei nº 13.140/2015, arts. 32 e seguintes."
+  },
+  {
+    "id": 2100335,
+    "subject": "Direito Administrativo",
+    "topic": "Processo administrativo federal · Lei nº 9.784/1999",
+    "prompt": "A autoridade pode motivar o ato declarando concordância com os fundamentos de parecer, informação, decisão ou proposta anterior. Esses fundamentos passam a integrar o ato sem precisar ser reproduzidos integralmente, desde que a motivação seja explícita, clara e congruente.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A Lei nº 9.784/1999 admite motivação por remissão. A declaração de concordância incorpora ao ato os fundamentos anteriores, que devem permitir a compreensão e o controle da decisão.",
+    "source": "Estratégia Concursos · rodada 06 gab (06/09/2026) · questão 32, p. 12 do PDF · adaptação com resolução própria",
+    "legalReference": "Lei nº 9.784/1999, art. 50, § 1º."
+  },
+  {
+    "id": 2100336,
+    "subject": "Direito Administrativo",
+    "topic": "Processo administrativo federal · Lei nº 9.784/1999",
+    "prompt": "Quando a lei impõe à autoridade o dever de atuar, ela pode deixar de exercer sua competência por mera conveniência, desde que a competência não seja exclusiva.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O exercício da competência é irrenunciável. A delegação e a avocação são admitidas nas hipóteses legais, mas nenhuma delas autoriza a omissão por conveniência diante de um dever de agir.",
+    "source": "Estratégia Concursos · rodada 06 gab (06/09/2026) · questão 33, p. 12 do PDF · adaptação com resolução própria",
+    "legalReference": "Lei nº 9.784/1999, art. 11."
+  },
+  {
+    "id": 2100337,
+    "subject": "Direito Administrativo",
+    "topic": "Processo administrativo federal · Lei nº 9.784/1999",
+    "prompt": "A decisão coordenada da Lei nº 9.784/1999 não se aplica a processos de licitação, a processos relacionados ao poder sancionador nem a processos que envolvam autoridades de Poderes distintos.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "As três hipóteses são exclusões expressas do procedimento de decisão coordenada na esfera administrativa federal.",
+    "source": "Estratégia Concursos · simulado 10 gab (22/02/2026) · questão 28, p. 9 do PDF · adaptação com resolução própria",
+    "legalReference": "Lei nº 9.784/1999, art. 49-A, § 6º, I a III."
+  },
+  {
+    "id": 2100338,
+    "subject": "Direito Administrativo",
+    "topic": "Responsabilidade civil do Estado",
+    "prompt": "O Estado responde objetivamente por danos que tabeliães e registradores oficiais causem a terceiros no exercício de suas funções. Havendo dolo ou culpa, o Estado deve exercer o direito de regresso contra o responsável.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A vítima não precisa demonstrar dolo ou culpa do delegatário para responsabilizar objetivamente o Estado. Já a responsabilização em regresso requer a demonstração de dolo ou culpa.",
+    "source": "Estratégia Concursos · simulado 10 gab (22/02/2026) · questão 32, p. 10 do PDF · adaptação com resolução própria",
+    "legalReference": "Constituição Federal, art. 37, § 6º. STF, RE 842.846, Tema 777."
+  },
+  {
+    "id": 2100339,
+    "subject": "Direito Administrativo",
+    "topic": "Agentes públicos e Lei nº 8.112/1990",
+    "prompt": "O servidor federal que muda de domicílio em caráter permanente recebe ajuda de custo tanto na remoção de ofício quanto na remoção a pedido, a critério da Administração.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A mudança de domicílio por si só não gera a ajuda de custo em toda remoção. O Estatuto exclui as remoções a pedido, inclusive a que fica a critério da Administração.",
+    "source": "Estratégia Concursos · simulado 11 gab (05/07/2026) · questão 34, p. 14 do PDF · adaptação com resolução própria",
+    "legalReference": "Lei nº 8.112/1990, arts. 36, parágrafo único, II e III, e 53, caput e § 3º."
+  },
+  {
+    "id": 2100340,
+    "subject": "Direito Administrativo",
+    "topic": "Agentes públicos e Lei nº 8.112/1990",
+    "prompt": "O rito sumário é aplicável à apuração de abandono de cargo, inassiduidade habitual e acumulação ilegal de cargos, empregos ou funções públicas quando o servidor deixa passar o prazo para optar.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Na acumulação ilegal, a autoridade primeiro notifica o servidor para exercer a opção em dez dias. A omissão leva ao rito sumário, também previsto para abandono de cargo e inassiduidade habitual.",
+    "source": "Estratégia Concursos · simulado 11 gab (05/07/2026) · questão 35, p. 14 do PDF · adaptação com resolução própria",
+    "legalReference": "Lei nº 8.112/1990, arts. 133 e 140."
+  },
+  {
+    "id": 2100341,
+    "subject": "Direito Constitucional",
+    "topic": "Nacionalidade · Arts. 12 e 13",
+    "prompt": "Os cargos de presidente do Senado Federal e de vice-presidente da República são privativos de brasileiros natos.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A Constituição inclui expressamente os dois cargos na relação de funções reservadas a brasileiros natos.",
+    "source": "Estratégia Concursos · simulado 08 gab (25/05/2025) · questão 43, p. 16 do PDF · adaptação com resolução própria",
+    "legalReference": "Constituição Federal, art. 12, § 3º, I e III."
+  },
+  {
+    "id": 2100342,
+    "subject": "Direito Constitucional",
+    "topic": "Direitos e deveres individuais e coletivos · Art. 5º",
+    "prompt": "Qualquer brasileiro, independentemente de estar no gozo dos direitos políticos, pode propor ação popular para anular ato lesivo ao patrimônio público ou ao meio ambiente.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A Constituição atribui legitimidade ao cidadão. A Lei da Ação Popular exige prova da cidadania, por meio do título eleitoral ou de documento que lhe corresponda.",
+    "source": "Estratégia Concursos · simulado 10 gab (22/02/2026) · questão 39, p. 11 do PDF · adaptação com resolução própria",
+    "legalReference": "Constituição Federal, art. 5º, LXXIII. Lei nº 4.717/1965, art. 1º, § 3º."
+  },
+  {
+    "id": 2100343,
+    "subject": "Raciocínio Lógico",
+    "topic": "Equivalências e negações lógicas",
+    "prompt": "Considere P: “O atendimento será retomado”, Q: “O sistema estará disponível” e R: “A autorização será concedida”. A frase “O atendimento será retomado somente se o sistema estiver disponível e a autorização for concedida” é representada por (Q ∧ R) → P.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A expressão “P somente se Q e R” torna Q e R necessárias para P. A implicação correta tem a retomada no antecedente: P → (Q ∧ R).",
+    "source": "Estratégia Concursos · rodada 05 gab (02/08/2026) · questão 50, p. 17 do PDF · adaptação com resolução própria"
+  },
+  {
+    "id": 2100344,
+    "subject": "Raciocínio Lógico",
+    "topic": "Estruturas lógicas e tabela-verdade",
+    "prompt": "Considere a sentença x² − 5x + 6 = 0 no conjunto dos reais. Sem atribuir valor a x ou quantificá-lo, a sentença é aberta. Já “Existe x real tal que x² − 5x + 6 = 0” é uma proposição verdadeira.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A primeira expressão tem variável livre. A segunda quantifica a variável e é verdadeira, pois o polinômio se decompõe em (x − 2)(x − 3) e tem raízes reais 2 e 3.",
+    "source": "Estratégia Concursos · rodada 06 gab (06/09/2026) · questão 49, p. 16 do PDF · adaptação com resolução própria"
+  },
+  {
+    "id": 2100345,
+    "subject": "Raciocínio Lógico",
+    "topic": "Estruturas lógicas e tabela-verdade",
+    "prompt": "Se o cadastro estiver bloqueado, o segurado não terá direito ao pagamento. Se ele não atualizou os dados no prazo, também não terá direito ao pagamento. Admitindo que as proposições “O segurado não atualizou os dados no prazo” e “O segurado não terá direito ao pagamento” são falsas, a conjunção das duas condicionais é falsa qualquer que seja a situação do cadastro.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A segunda condicional é verdadeira, pois seu antecedente é falso. A primeira dependerá do cadastro: será verdadeira se o cadastro não estiver bloqueado. Nesse caso, as duas condicionais serão verdadeiras, o que refuta a afirmação.",
+    "source": "Estratégia Concursos · simulado 11 gab (05/07/2026) · questão 17, p. 7 do PDF · adaptação com resolução própria"
+  },
+  {
+    "id": 2100346,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "prompt": "Se P é um subconjunto próprio de Q no universo U, então U − Q é um subconjunto próprio de U − P.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Todo elemento fora de Q está fora de P. Como Q contém ao menos um elemento que P não contém, existe um elemento em U − P que não pertence a U − Q. Portanto, a inclusão dos complementos é estrita e segue o sentido inverso.",
+    "source": "Estratégia Concursos · simulado 11 gab (05/07/2026) · questão 22, p. 10 do PDF · adaptação com resolução própria"
+  },
+  {
+    "id": 2100347,
+    "subject": "Ética",
+    "topic": "Apuração e procedimento ético",
+    "prompt": "O sigilo legal não autoriza a autoridade a negar um documento solicitado pela comissão de ética. Juntado o documento aos autos, só poderá consultá-lo quem tiver o mesmo direito de acesso perante o órgão que o guarda originalmente.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O dever de atender à solicitação da comissão convive com a manutenção do sigilo no processo. O acesso ao documento juntado continua sujeito às permissões de acesso perante o órgão de origem.",
+    "source": "Estratégia Concursos · rodada 05 gab (02/08/2026) · questão 19, p. 9 do PDF · adaptação com resolução própria",
+    "legalReference": "Decreto nº 6.029/2007, arts. 13, § 2º, e 20, § 2º."
+  },
+  {
+    "id": 2100348,
+    "subject": "Ética",
+    "topic": "Sistema de Gestão da Ética · Decreto 6.029/2007",
+    "prompt": "O banco mantido pela Comissão de Ética Pública para consulta em nomeações para cargos em comissão ou de alta relevância inclui sanções aplicadas pela própria CEP e pelas demais comissões de ética, inclusive sanções a agentes públicos sem remuneração.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O cadastro inclui sanções das comissões indicadas no decreto. Sua abrangência segue a definição de agente público, que alcança quem presta os serviços previstos na norma mesmo sem retribuição financeira.",
+    "source": "Estratégia Concursos · rodada 05 gab (02/08/2026) · questão 21, p. 9 do PDF · adaptação com resolução própria",
+    "legalReference": "Decreto nº 6.029/2007, arts. 11, parágrafo único, e 22."
+  },
+  {
+    "id": 2100349,
+    "subject": "Ética",
+    "topic": "Apuração e procedimento ético",
+    "prompt": "Quando a apuração de infração ética começa de ofício, a comissão deve assegurar contraditório e ampla defesa e notificar o investigado para manifestação escrita em dez dias.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A instauração de ofício preserva as garantias do investigado. A comissão tem de notificá-lo para que possa se manifestar por escrito no prazo previsto no decreto.",
+    "source": "Estratégia Concursos · rodada 06 gab (06/09/2026) · questão 21, p. 9 do PDF · adaptação com resolução própria",
+    "legalReference": "Decreto nº 6.029/2007, art. 12, caput."
+  },
+  {
+    "id": 2100350,
+    "subject": "Português",
+    "topic": "Pontuação",
+    "prompt": "Em “Eles devem coordenar com mão firme, ter inteligência para compartilhar, manter a parte financeira organizada e planejamento efetivo”, as vírgulas separam expressões de caráter explicativo.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "As vírgulas separam elementos de uma enumeração de ações e requisitos. Os segmentos separados não funcionam como inserções explicativas.",
+    "source": "Estratégia Concursos · simulado 06 gab (30/03/2025) · questão 4, p. 4 do PDF · adaptação com resolução própria"
+  },
+  {
+    "id": 2100351,
+    "subject": "Português",
+    "topic": "Concordância verbal e nominal",
+    "prompt": "Em “saem do mar e do rio do Pará grande quantidade de tartarugas”, pode-se empregar “sai” no lugar de “saem”, em concordância com o núcleo singular do sujeito posposto.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Na construção com “grande quantidade de tartarugas”, o singular pode concordar com “quantidade”, núcleo da expressão. O plural se explica pela concordância com o substantivo plural que especifica essa quantidade.",
+    "source": "CEBRASPE · 2026 · Estratégia Concursos, Língua Portuguesa para o INSS, p. 115 do PDF · questão 4002498038 · adaptação com resolução própria"
+  },
+  {
+    "id": 2100352,
+    "subject": "Português",
+    "topic": "Sintaxe e classes de palavras",
+    "prompt": "Em “Lucas disse ter se encontrado”, pode-se ligar o pronome ao verbo auxiliar por hífen e escrever “Lucas disse ter-se encontrado”, sem prejuízo da correção gramatical.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Na locução formada por “ter” e o particípio “encontrado”, a ênclise ao auxiliar é admitida. O pronome se liga ao infinitivo “ter”, e não ao particípio.",
+    "source": "CEBRASPE · 2026 · Estratégia Concursos, Língua Portuguesa para o INSS, p. 132 do PDF · questão 4002498669 · adaptação com resolução própria"
+  },
+  {
+    "id": 2100353,
+    "subject": "Português",
+    "topic": "Regência verbal e nominal e crase",
+    "prompt": "No trecho “chegaram a adquirir”, seria gramaticalmente correto escrever “chegaram à adquirir”.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O verbo no infinitivo “adquirir” não admite artigo feminino antes dele nessa construção. Há somente a preposição “a”, sem fusão que justifique o acento grave.",
+    "source": "CEBRASPE · 2026 · Estratégia Concursos, Língua Portuguesa para o INSS, p. 123 do PDF · questão 4002503776 · adaptação com resolução própria"
+  },
+  {
+    "id": 2100354,
+    "subject": "Português",
+    "topic": "Sintaxe e classes de palavras",
+    "prompt": "Em “Durante esse processo, surgiram várias áreas de conhecimento ligadas aos sistemas de justiça criminal”, a expressão “várias áreas de conhecimento” funciona como complemento direto de “surgiram”.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O núcleo “áreas” pertence ao sujeito de “surgiram”. A ordem verbo–sujeito não transforma o termo em objeto direto. É com o sujeito plural que o verbo concorda.",
+    "source": "Estratégia Concursos · Simulado Especial INSS de 21/07/2024, questão 3, p. 4 do PDF · adaptação com resolução própria confrontada com o gabarito do curso"
+  },
+  {
+    "id": 2100355,
+    "subject": "Português",
+    "topic": "Sintaxe e classes de palavras",
+    "prompt": "Em “a moderação das emoções que se impuseram na modernidade”, deslocar o pronome para depois do verbo e escrever “que impuseram-se” prejudicaria a correção gramatical.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O pronome relativo “que” exige a colocação do pronome átono antes de “impuseram”. A ênclise proposta viola a regra de próclise nesse contexto.",
+    "source": "Estratégia Concursos · Simulado Especial INSS de 21/07/2024, questão 8, p. 5 do PDF · adaptação com resolução própria confrontada com o gabarito do curso"
+  },
+  {
+    "id": 2100356,
+    "subject": "Português",
+    "topic": "Regência verbal e nominal e crase",
+    "prompt": "Em “áreas de conhecimento voltadas para a identificação do comportamento criminoso”, a substituição de “para a” por “à” preserva a correção e o sentido.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O adjetivo “voltadas” admite as preposições “para” e “a” com esse sentido. Na segunda construção, a preposição “a” se funde com o artigo feminino de “a identificação”.",
+    "source": "Estratégia Concursos · Simulado Especial INSS de 21/07/2024, questão 10, p. 5 do PDF · adaptação com resolução própria confrontada com o gabarito do curso"
+  },
+  {
+    "id": 2100357,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "prompt": "Em uma pesquisa de preferência por morango, pistache e framboesa, 78 pessoas marcaram morango, 82 marcaram pistache e 80 marcaram framboesa. Entre elas, 50 marcaram morango e pistache, 48 marcaram pistache e framboesa, 52 marcaram morango e framboesa e 27 marcaram os três. Cada participante preencheu uma ficha e marcou pelo menos um sabor. Então foram consultadas mais de 120 pessoas.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Pela inclusão-exclusão, o total é 78 + 82 + 80 − 50 − 48 − 52 + 27 = 117. As quantidades dos pares incluem as 27 pessoas que marcaram os três sabores.",
+    "source": "Estratégia Concursos · Simulado Especial INSS de 21/07/2024, questão 17, p. 5 do PDF · adaptação com resolução própria confrontada com o gabarito do curso"
+  },
+  {
+    "id": 2100358,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "prompt": "Um estoque contém 155 tomates, cada um pequeno ou grande e verde ou vermelho. São 82 vermelhos, 85 pequenos e 33 simultaneamente pequenos e vermelhos. A porcentagem de tomates verdes entre os grandes é inferior a 35%.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "São 155 − 85 = 70 grandes. Entre os grandes, 82 − 33 = 49 são vermelhos. Restam 21 verdes, que representam 21 ÷ 70 = 30% dos grandes.",
+    "source": "Estratégia Concursos · Simulado Especial INSS de 21/07/2024, questão 20, p. 6 do PDF · adaptação com resolução própria confrontada com o gabarito do curso"
+  },
+  {
+    "id": 2100359,
+    "subject": "Direito Administrativo",
+    "topic": "Agentes públicos e Lei nº 8.112/1990",
+    "prompt": "Na reversão a pedido do servidor público federal estável, no interesse da Administração, a aposentadoria deve ter ocorrido nos cinco anos anteriores à solicitação.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A Lei nº 8.112/1990 exige que a aposentadoria tenha ocorrido nos cinco anos anteriores ao pedido. Também exige, entre outras condições, aposentadoria voluntária e cargo vago.",
+    "source": "Estratégia Concursos · Simulado Especial INSS de 21/07/2024, questão 28, p. 7 do PDF · adaptação com resolução própria confrontada com o gabarito do curso",
+    "legalReference": "Lei nº 8.112/1990, art. 25, II."
+  },
+  {
+    "id": 2100360,
+    "subject": "Informática",
+    "topic": "Editores de texto e planilhas",
+    "prompt": "No Excel configurado em português com ponto e vírgula como separador de argumentos, a fórmula =SOMA(B2;B8) soma os valores das células B2 e B8.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O ponto e vírgula separa argumentos. A fórmula soma somente as duas células indicadas. Para somar o intervalo contínuo de B2 a B8, usa-se =SOMA(B2:B8).",
+    "source": "Estratégia Concursos · Simulado Especial INSS de 21/07/2024, questão 49, p. 9 do PDF · adaptação com resolução própria confrontada com o gabarito do curso"
+  },
+  {
+    "id": 2100361,
+    "subject": "Direito Previdenciário",
+    "topic": "Seguridade Social: origem, evolução e princípios",
+    "prompt": "À luz da Lei nº 8.212/1991, quais afirmativas estão corretas?\n\nI. A seguridade social assegura exclusivamente direitos de previdência e assistência social.\nII. A seletividade, a distributividade, a irredutibilidade do valor dos benefícios e a gestão democrática e descentralizada orientam a seguridade social.\nIII. A assistência social atende necessidades básicas independentemente de contribuição à seguridade.\nIV. A previdência busca assegurar meios de manutenção a seus beneficiários diante de contingências sociais, com participação contributiva.",
+    "options": [
+      "I, II, III e IV.",
+      "I e II, apenas.",
+      "II e IV, apenas.",
+      "II, III e IV, apenas."
+    ],
+    "correctIndex": 3,
+    "explanation": "O item I exclui a saúde e por isso está errado. O item II reúne diretrizes da seguridade previstas no art. 1º. O item III descreve o caráter não contributivo da assistência. O item IV está de acordo com a finalidade e o caráter contributivo da previdência no art. 3º.",
+    "legalReference": "Lei nº 8.212/1991, arts. 1º, 3º e 4º.",
+    "source": "Instituto Consulplan · 2024 · Prefeitura de Santa Maria de Jetibá/ES, Advogado · slides Seguridade Social: Conceito e Organização, pp. 43–45 do PDF · adaptação com resolução própria"
+  },
+  {
+    "id": 2100362,
+    "subject": "Português",
+    "topic": "Reescrita de frases",
+    "prompt": "Em “Os indivíduos ficaram mais protegidos da violência, na medida em que as ameaças físicas se tornaram despersonalizadas”, trocar “na medida em que as ameaças físicas se tornaram despersonalizadas” por “à medida que as ameaças físicas tornaram-se despersonalizadas” preserva a correção gramatical e o sentido.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "No texto, “na medida em que” introduz uma causa. “À medida que” indica proporção. Além disso, a conjunção subordinativa exige o pronome antes do verbo na oração reescrita.",
+    "source": "Estratégia Concursos · Simulado Especial INSS de 21/07/2024, questão 7, p. 4 do PDF · adaptação com resolução própria confrontada com o gabarito do curso"
+  },
+  {
+    "id": 2100363,
+    "subject": "Português",
+    "topic": "Concordância verbal e nominal",
+    "prompt": "Em “A agressividade, assim como outras emoções e prazeres, foi domada”, a expressão verbal “foi domada” poderia passar para “foram domadas” sem alterar a estrutura da frase.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Na leitura do período, o segmento entre vírgulas é intercalado. A estrutura principal tem como sujeito “a agressividade”, cujo núcleo exige concordância no singular.",
+    "source": "Estratégia Concursos · Simulado Especial INSS de 21/07/2024, questão 9, p. 5 do PDF · adaptação com resolução própria confrontada com o gabarito do curso"
+  },
+  {
+    "id": 2100364,
+    "subject": "Informática",
+    "topic": "Editores de texto e planilhas",
+    "prompt": "No Microsoft Word, deve-se usar o recurso Comentário para que as anotações apareçam como notas informativas no fim da página ou no fim do documento.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Comentários são anotações de revisão associadas ao texto. Para inserir referências na parte inferior da página ou no fim do documento ou da seção, usam-se, respectivamente, notas de rodapé e notas de fim.",
+    "source": "Estratégia Concursos · Simulado Especial INSS de 21/07/2024, questão 47, p. 8 do PDF · adaptação com resolução própria confrontada com o gabarito do curso"
+  },
+  {
+    "id": 2100365,
+    "subject": "Direito Previdenciário",
+    "topic": "Benefícios por incapacidade",
+    "prompt": "Um segurado do RGPS exerce mais de uma atividade e é considerado definitivamente incapaz para apenas uma delas. Enquanto a incapacidade não se estender às outras, pode continuar recebendo auxílio por incapacidade temporária por prazo indeterminado, sem conversão em aposentadoria por incapacidade permanente nessa hipótese.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O regulamento prevê que o auxílio seja mantido quando a incapacidade definitiva se limita a uma das atividades. A aposentadoria por incapacidade permanente não é concedida enquanto as demais atividades puderem ser exercidas.",
+    "source": "Estratégia Concursos · Simulado Especial INSS de 21/07/2024, questão 116, p. 15 do PDF · adaptação com resolução própria confrontada com o gabarito do curso",
+    "legalReference": "Decreto nº 3.048/1999, art. 74."
+  },
+  {
+    "id": 2100366,
+    "subject": "Direito Previdenciário",
+    "topic": "Regime Geral de Previdência Social (RGPS)",
+    "prompt": "Com base no art. 201 da Constituição Federal, qual alternativa descreve de forma incorreta a proteção do Regime Geral de Previdência Social?",
+    "options": [
+      "Cobertura da incapacidade temporária ou permanente para o trabalho e da idade avançada.",
+      "Proteção à maternidade, especialmente à gestante.",
+      "Proteção ao trabalhador em situação de desemprego involuntário.",
+      "Salário-família e auxílio-reclusão para dependentes de segurados de baixa renda.",
+      "Pensão por morte para cônjuge, companheiro e demais dependentes em valor necessariamente proporcional ao salário de contribuição ou rendimento do segurado."
+    ],
+    "correctIndex": 4,
+    "explanation": "O art. 201, V, inclui pensão por morte no RGPS, mas não estabelece que seu valor seja necessariamente proporcional ao salário de contribuição ou rendimento. As demais alternativas descrevem as proteções previstas nos incisos I a IV.",
+    "legalReference": "Constituição Federal, art. 201, caput, incisos I a V.",
+    "source": "Fundatec · 2024 · Assembleia Legislativa do RS, Procurador, prova questão 76 · slides Seguridade Social: Conceito e Organização, p. 51 do PDF · adaptação conferida com o gabarito retificativo"
+  },
+  {
+    "id": 2100367,
+    "subject": "Raciocínio Lógico",
+    "topic": "Equivalências e negações lógicas",
+    "prompt": "A proposição “Se o sistema não estiver funcionando e o suporte técnico não for acionado, então a falha não será solucionada” é equivalente a “Se a falha for solucionada, então o sistema estará funcionando ou o suporte técnico terá sido acionado”.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A contraposição troca a ordem e nega os dois termos da condicional. Pela lei de De Morgan, a negação de “o sistema não está funcionando e o suporte não foi acionado” é “o sistema está funcionando ou o suporte foi acionado”.",
+    "source": "Estratégia Concursos · rodada 01 2025 gab (29/06/2025) · questão 46, p. 16 do PDF · adaptação com resolução própria"
+  },
+  {
+    "id": 2100368,
+    "subject": "Raciocínio Lógico",
+    "topic": "Estruturas lógicas e tabela-verdade",
+    "prompt": "Se A significa “o aluno será aprovado” e B significa “o aluno obterá média de pelo menos 70 pontos”, a frase “O aluno será aprovado se, e somente se, obtiver média de pelo menos 70 pontos” pode ser representada apenas por A → B.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A expressão “se, e somente se” exige as duas implicações, A → B e B → A. A condicional indicada expressa apenas uma delas.",
+    "source": "Estratégia Concursos · rodada 01 2025 gab (29/06/2025) · questão 47, p. 16 do PDF · adaptação com resolução própria"
+  },
+  {
+    "id": 2100369,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "prompt": "A interseção de A e B contém 25% dos elementos de B. O conjunto de elementos que pertencem apenas a A tem três vezes o total de elementos de B. Nesse caso, a interseção representa aproximadamente 8,33% de A.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Se B tem b elementos, A tem 3b + 0,25b = 3,25b. A fração pedida é 0,25b ÷ 3,25b = 1/13, cerca de 7,69%.",
+    "source": "Estratégia Concursos · rodada 01 gab 2023 (22/10/2023) · questão 50, p. 15 do PDF · adaptação com resolução própria"
+  },
+  {
+    "id": 2100370,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "prompt": "A é o conjunto dos números primos de 2 a 20. B reúne os números pares e os múltiplos de 3 de 1 a 21. A interseção A ∩ B contém o número 2 e três números ímpares.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O único primo par é 2. O único primo múltiplo de 3 é 3. Logo, A ∩ B = {2, 3}, com apenas um elemento ímpar.",
+    "source": "Estratégia Concursos · rodada 02 gab 2023 (05/11/2023) · questão 47, p. 14 do PDF · adaptação com resolução própria"
+  },
+  {
+    "id": 2100371,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "prompt": "Matheus vendeu todos os seus móveis por 40% do valor que havia pago por eles. Se recebeu R$ 5.650,00 com as vendas, então havia gasto R$ 12.300,00 para comprá-los.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Se C é o custo, 0,40 × C = R$ 5.650,00. Assim, C = 5.650 ÷ 0,40 = R$ 14.125,00.",
+    "source": "Estratégia Concursos · rodada 02 gab 2023 (05/11/2023) · questão 48, p. 14 do PDF · adaptação com resolução própria"
+  },
+  {
+    "id": 2100372,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "prompt": "Um estádio estava lotado com 40.000 pessoas. Todos torciam por A, por B ou pelos dois times. Cinco mil torciam por ambos e o total de torcedores de A era o dobro do total de torcedores de B. Nessas condições, 15.000 pessoas torciam por B.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Se B tem b torcedores, A tem 2b. Pela inclusão-exclusão, 2b + b − 5.000 = 40.000. Logo, b = 15.000.",
+    "source": "Estratégia Concursos · rodada 02 gab 2023 (05/11/2023) · questão 50, p. 15 do PDF · adaptação com resolução própria"
+  },
+  {
+    "id": 2100373,
+    "subject": "Raciocínio Lógico",
+    "topic": "Estruturas lógicas e tabela-verdade",
+    "prompt": "Considere quatro proposições simples distintas na frase “Se o atendimento presencial for suspenso ou o sistema eletrônico estiver indisponível, então o prazo será prorrogado e o usuário será comunicado”. Sua tabela-verdade tem 16 linhas e a frase é falsa em mais da metade delas.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O antecedente, uma disjunção, é verdadeiro em 3 de suas 4 combinações. O consequente, uma conjunção, é falso em 3 de suas 4 combinações. A condicional é falsa em 3 × 3 = 9 das 16 linhas.",
+    "source": "Estratégia Concursos · rodada 03 gab (24/05/2026) · questão 45, p. 14 do PDF · adaptação com resolução própria"
+  },
+  {
+    "id": 2100374,
+    "subject": "Raciocínio Lógico",
+    "topic": "Estruturas lógicas e tabela-verdade",
+    "prompt": "Considere a proposição “Se a fiscalização identificou inconsistência no cadastro e o processo foi redistribuído, então o relatório foi retificado ou a análise foi reaberta”. Se a proposição for falsa, houve identificação de inconsistência e redistribuição, sem retificação do relatório nem reabertura da análise.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Uma condicional só é falsa quando o antecedente é verdadeiro e o consequente é falso. A conjunção verdadeira exige os dois fatos do antecedente. A disjunção falsa exige a falsidade de ambos os fatos do consequente.",
+    "source": "Estratégia Concursos · rodada 03 gab (24/05/2026) · questão 46, p. 14 do PDF · adaptação com resolução própria"
+  },
+  {
+    "id": 2100375,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "prompt": "Entre 800 usuários de um serviço digital, 55% usam biometria e 40% usam token. Entre os usuários de biometria, 25% também usam token. Menos de 20% do total não usam nenhuma das duas formas de autenticação.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "São 440 usuários de biometria, 320 de token e 110 de ambos. A união tem 440 + 320 − 110 = 650 pessoas. As outras 150 representam 18,75%.",
+    "source": "Estratégia Concursos · rodada 03 gab (24/05/2026) · questão 47, p. 14 do PDF · adaptação com resolução própria"
+  },
+  {
+    "id": 2100376,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "prompt": "Dos 300 usuários de uma plataforma, 140 usam o módulo A, 120 usam B e 90 usam C. Os pares A e B, A e C, B e C têm 50, 35 e 30 usuários, respectivamente, incluindo os 15 que usam os três. Mais de 15% dos usuários não usam nenhum dos três módulos.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A união tem 140 + 120 + 90 − 50 − 35 − 30 + 15 = 250 usuários. Os 50 restantes representam 50 ÷ 300, aproximadamente 16,67%.",
+    "source": "Estratégia Concursos · rodada 04 gab (28/06/2026) · questão 50, p. 17 do PDF · adaptação com resolução própria"
+  },
+  {
+    "id": 2100377,
+    "subject": "Raciocínio Lógico",
+    "topic": "Estruturas lógicas e tabela-verdade",
+    "prompt": "A sentença “Ou João estuda para o concurso ou Maria será aprovada, mas não ambas as coisas” expressa uma disjunção exclusiva.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A frase exige que uma das duas proposições seja verdadeira e proíbe que as duas sejam verdadeiras ao mesmo tempo. Essas são as condições da disjunção exclusiva.",
+    "source": "Estratégia Concursos · rodada 02 2025 (13/07/2025) · questão 50, p. 17 do PDF · adaptação com resolução própria"
+  },
+  {
+    "id": 2100378,
+    "subject": "Raciocínio Lógico",
+    "topic": "Estruturas lógicas e tabela-verdade",
+    "prompt": "Considere quatro sentenças. I. “Os relatórios foram encaminhados dentro do prazo.” II. “Qual servidor autorizou a liberação do sistema?” III. “x + 3 > 10”, com x inteiro e livre. IV. “Se o processo for arquivado, então o recurso perderá o objeto.” Exatamente duas são proposições lógicas.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "I e IV admitem valor lógico. II é uma pergunta, e III é uma sentença aberta porque o valor de verdade depende de x.",
+    "source": "Estratégia Concursos · rodada 03 gab (24/05/2026) · questão 49, p. 15 do PDF · adaptação com resolução própria"
+  },
+  {
+    "id": 2100379,
+    "subject": "Raciocínio Lógico",
+    "topic": "Estruturas lógicas e tabela-verdade",
+    "prompt": "Considere quatro proposições simples na frase “Se o sistema for atualizado e o servidor estiver conectado, então o acesso será liberado ou o registro será validado”. A tabela tem 16 linhas e a frase é falsa em exatamente três delas.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A condicional só é falsa se o antecedente for verdadeiro e o consequente falso. Isso ocorre unicamente quando atualização e conexão são verdadeiras e liberação e validação são falsas. Há uma linha falsa.",
+    "source": "Estratégia Concursos · rodada 04 gab (28/06/2026) · questão 49, p. 17 do PDF · adaptação com resolução própria"
+  },
+  {
+    "id": 2100380,
+    "subject": "Raciocínio Lógico",
+    "topic": "Lógica de argumentação e diagramas lógicos",
+    "prompt": "A fórmula [(P → Q) ∧ (P → ¬Q)] → ¬P é uma tautologia.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Com P verdadeira, as duas condicionais do antecedente exigiriam simultaneamente Q e ¬Q, o que é impossível. Se P é falsa, ¬P é verdadeira. Em ambos os casos, a implicação é verdadeira.",
+    "source": "Estratégia Concursos · rodada 05 gab (02/08/2026) · questão 45, p. 16 do PDF · adaptação com resolução própria"
+  },
+  {
+    "id": 2100381,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "prompt": "O valor de um contrato foi reduzido em 20% e, em seguida, reajustado em 25% sobre o valor já reduzido. O valor final ficou 5% acima do original.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O primeiro ajuste multiplica por 0,80, e o segundo, por 1,25. Como 0,80 × 1,25 = 1, o valor final é igual ao inicial.",
+    "source": "Estratégia Concursos · rodada 06 gab (06/09/2026) · questão 50, p. 16 do PDF · adaptação com resolução própria"
+  },
+  {
+    "id": 2100382,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "prompt": "Em uma repartição, foram examinados 56% dos processos de um lote. Se mais 24 processos fossem examinados, o percentual chegaria a 62%. O lote contém menos de 370 processos.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Os 24 processos correspondem a 62% − 56% = 6% do lote. Portanto, seu tamanho é 24 ÷ 0,06 = 400.",
+    "source": "Estratégia Concursos · simulado 02 gab (02/11/2024) · questão 22, p. 9 do PDF · adaptação com resolução própria"
+  },
+  {
+    "id": 2100383,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "prompt": "Entre os solicitantes de aposentadoria de uma agência, 100 portavam carteira de identidade, 70 portavam carteira de habilitação, 30 portavam ambas e 45 não portavam nenhuma. Havia mais de 200 solicitantes.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Pela inclusão-exclusão, 100 + 70 − 30 = 140 portavam pelo menos um documento. Somando os 45 sem nenhum, obtêm-se 185 solicitantes.",
+    "source": "Estratégia Concursos · simulado 04 gab (05/01/2025) · questão 22, p. 9 do PDF · adaptação com resolução própria"
+  },
+  {
+    "id": 2100384,
+    "subject": "Raciocínio Lógico",
+    "topic": "Análise combinatória e probabilidade",
+    "prompt": "A chance de uma cliente voltar a uma pizzaria no segundo dia é de 20%. Caso volte, a probabilidade de sentar-se à mesma mesa é de 1/50. A probabilidade de voltar e sentar-se à mesma mesa supera 1%.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A probabilidade conjunta é 0,20 × 1/50 = 0,004, ou 0,4%. O fator 1/50 já é condicionado ao retorno.",
+    "source": "Estratégia Concursos · simulado 07 gab (05/04/2025) · questão 21, p. 7 do PDF · adaptação com resolução própria"
+  },
+  {
+    "id": 2100385,
+    "subject": "Raciocínio Lógico",
+    "topic": "Análise combinatória e probabilidade",
+    "prompt": "Em uma faculdade, 50 estudantes fazem simultaneamente Letras e Filosofia. Há mais de 1.220 maneiras de escolher dois estudantes distintos desse grupo, sem distinção de ordem.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Como a ordem não importa, escolhem-se dois elementos dentre cinquenta. O número de pares é (50 × 49) ÷ 2 = 1.225.",
+    "source": "Estratégia Concursos · simulado 09 gab (09/11/2025) · questão 20, p. 7 do PDF · adaptação com resolução própria"
+  },
+  {
+    "id": 2100386,
+    "subject": "Raciocínio Lógico",
+    "topic": "Aritmética, equações e sequências",
+    "prompt": "Uma página era digitalizada em 22 segundos. Com novos equipamentos, o tempo passou a ser 22 − 22P segundos, em que P = 0,272727… O novo tempo é inferior a 17 segundos.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A dízima 0,272727… equivale a 27/99 = 3/11. Assim, 22 − 22 × (3/11) = 16 segundos.",
+    "source": "Estratégia Concursos · simulado 09 gab (09/11/2025) · questão 22, p. 7 do PDF · adaptação com resolução própria"
+  },
+  {
+    "id": 2100387,
+    "subject": "Raciocínio Lógico",
+    "topic": "Equivalências e negações lógicas",
+    "prompt": "A fórmula p → (q ∨ r) é logicamente equivalente a (p → q) ∨ (p → r).",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A primeira fórmula equivale a ¬p ∨ q ∨ r. Na segunda, substituindo cada condicional por sua disjunção equivalente, obtém-se (¬p ∨ q) ∨ (¬p ∨ r), que se simplifica à mesma fórmula.",
+    "source": "Estratégia Concursos · simulado 10 gab (22/02/2026) · questão 17, p. 7 do PDF · adaptação com resolução própria"
+  },
+  {
+    "id": 2100388,
+    "subject": "Raciocínio Lógico",
+    "topic": "Porcentagem e operações com conjuntos",
+    "prompt": "Para quaisquer conjuntos P e Q, vale P − Q = (P ∪ Q) − (P ∩ Q).",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O lado direito é a diferença simétrica e inclui tanto os elementos exclusivos de P quanto os exclusivos de Q. Por exemplo, P = {1} e Q = {2} produzem {1} à esquerda e {1, 2} à direita.",
+    "source": "Estratégia Concursos · simulado 11 gab (05/07/2026) · questão 21, p. 9 do PDF · adaptação com resolução própria"
+  },
+  {
+    "id": 2100389,
+    "subject": "Ética",
+    "topic": "Código de Ética · Decreto 1.171/1994",
+    "prompt": "Deixar um usuário esperando solução de competência do setor em que o servidor trabalha só configura problema ético se resolver o pedido for atribuição pessoal daquele servidor.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A regra deontológica considera a competência do setor em que o servidor exerce suas funções. Ela não limita a responsabilidade ética aos assuntos de atribuição individual do servidor que atende o usuário.",
+    "source": "Estratégia Concursos · rodada 05 gab (02/08/2026) · questão 16, p. 8 do PDF · adaptação com resolução própria",
+    "legalReference": "Decreto nº 1.171/1994, Anexo, inciso X."
+  },
+  {
+    "id": 2100390,
+    "subject": "Ética",
+    "topic": "Apuração e procedimento ético",
+    "prompt": "Quando o código de ética aplicável é omisso, a comissão deve suprir a lacuna por analogia e pelos princípios administrativos. Em todo caso de omissão, é obrigatória a consulta prévia ao setor jurídico.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A comissão deve decidir mesmo quando o código é omisso. A consulta prévia à área jurídica é obrigatória quando houver dúvida sobre a legalidade, condição mais específica que a mera existência de lacuna.",
+    "source": "Estratégia Concursos · rodada 05 gab (02/08/2026) · questão 18, p. 8 do PDF · adaptação com resolução própria",
+    "legalReference": "Decreto nº 6.029/2007, art. 16, caput e § 1º."
+  },
+  {
+    "id": 2100391,
+    "subject": "Ética",
+    "topic": "Apuração e procedimento ético",
+    "prompt": "Uma pessoa jurídica privada, uma associação ou uma entidade de classe pode provocar a Comissão de Ética Pública para apurar infração atribuída a um setor específico de ente estatal.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A norma admite provocação por esses três legitimados, entre outros, e prevê apuração referente tanto a agentes públicos quanto a órgãos ou setores específicos.",
+    "source": "Estratégia Concursos · rodada 06 gab (06/09/2026) · questão 19, p. 9 do PDF · adaptação com resolução própria",
+    "legalReference": "Decreto nº 6.029/2007, art. 11, caput."
+  },
+  {
+    "id": 2100392,
+    "subject": "Ética",
+    "topic": "Sistema de Gestão da Ética · Decreto 6.029/2007",
+    "prompt": "A Rede de Ética do Poder Executivo Federal, formada por representantes das comissões, exerce a coordenação e a supervisão do Sistema de Gestão da Ética.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A rede promove cooperação técnica e avaliação da gestão da ética. A Comissão de Ética Pública coordena e avalia o sistema e dirige as reuniões da rede.",
+    "source": "Estratégia Concursos · rodada 06 gab (06/09/2026) · questão 20, p. 9 do PDF · adaptação com resolução própria",
+    "legalReference": "Decreto nº 6.029/2007, arts. 4º, IV, e 9º."
+  },
+  {
+    "id": 2100393,
+    "subject": "Português",
+    "topic": "Semântica e tipologia textual",
+    "prompt": "Ao escrever que nenhuma mãe contemplou o recém-nascido com mais amor do que o rapaz leu e releu sua produção poética, o narrador recorre ao exagero para acentuar o orgulho de Luís Tinoco pelo poema.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "A comparação hiperbólica equipara a leitura reiterada do próprio poema a uma demonstração extrema de afeto. Isso realça o apreço exagerado do personagem pela própria obra.",
+    "source": "Estratégia Concursos · simulado 05 gab (02/02/2025) · questão 9, p. 6 do PDF · adaptação com resolução própria"
+  },
+  {
+    "id": 2100394,
+    "subject": "Português",
+    "topic": "Regência verbal e nominal e crase",
+    "prompt": "No trecho “um meio ambiente ecologicamente equilibrado, capaz de atender às necessidades das gerações presentes e futuras”, a grafia “capaz de atender as necessidades” preserva a correção gramatical.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Nesse sentido, o verbo atender admite complemento direto ou indireto. Na construção direta, “as” é apenas artigo. Na indireta, a preposição “a” se funde com o artigo, resultando em “às”.",
+    "source": "CEBRASPE · 2026 · Estratégia Concursos, Língua Portuguesa para o INSS, p. 125 do PDF · questão 4002516634 · adaptação com resolução própria"
+  },
+  {
+    "id": 2100395,
+    "subject": "Português",
+    "topic": "Reescrita de frases",
+    "prompt": "A frase “O ciclo vicioso de apostas pode levar ao desenvolvimento de sintomas de ansiedade, frustração e desesperança” pode ser reescrita corretamente como “O ciclo vicioso de apostas pode levar à sintomas de ansiedade, frustração e desesperança”.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O substantivo “sintomas” é masculino e plural. A construção admite “levar a sintomas” ou “levar aos sintomas”, a depender da determinação. A forma feminina singular “à” não é adequada nesse complemento.",
+    "source": "CEBRASPE · 2026 · Estratégia Concursos, Língua Portuguesa para o INSS, p. 128 do PDF · questão 4002600712 · adaptação com resolução própria"
+  },
+  {
+    "id": 2100396,
+    "subject": "Português",
+    "topic": "Pontuação",
+    "prompt": "Em “Peritos em dieta, nutrição e prevenção de doenças crônicas reconhecem que, embora mais pesquisas sejam ainda necessárias, a evidência disponível comprova o papel da dieta”, a primeira vírgula depois de “que” poderia ser retirada isoladamente.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "As duas vírgulas delimitam a oração concessiva intercalada introduzida por “embora”. Retirar a primeira isoladamente desfaz essa delimitação.",
+    "source": "CEBRASPE · 2026 · Estratégia Concursos, Língua Portuguesa para o INSS, p. 103 do PDF · questão 4002622411 · adaptação com resolução própria"
+  },
+  {
+    "id": 2100397,
+    "subject": "Raciocínio Lógico",
+    "topic": "Análise combinatória e probabilidade",
+    "prompt": "Uma amostra tem 120 estudantes. Quarenta farão apenas outros concursos, e os 80 restantes farão INSS, MPU ou ambos. Ao todo, 60 farão INSS e 40 farão MPU. Sorteiam-se dois estudantes distintos entre os 120. A chance de ambos fazerem os dois concursos é inferior a 2%.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A interseção tem 60 + 40 − 80 = 20 estudantes. A chance de sortear dois deles, sem reposição, é (20/120) × (19/119), aproximadamente 2,66%.",
+    "source": "Estratégia Concursos · simulado 05 gab (02/02/2025) · questão 17, p. 7 do PDF · adaptação com resolução própria"
+  },
+  {
+    "id": 2100398,
+    "subject": "Raciocínio Lógico",
+    "topic": "Análise combinatória e probabilidade",
+    "prompt": "Em uma turma, 40 alunos não farão prova para o INSS nem para o MPU. Há menos de 10.000 maneiras de selecionar um grupo de três desses 40 alunos, sem distinção de ordem.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Como a ordem não importa, o número de grupos é C(40,3) = 40 × 39 × 38 ÷ 6 = 9.880.",
+    "source": "Estratégia Concursos · simulado 05 gab (02/02/2025) · questão 18, p. 7 do PDF · adaptação com resolução própria"
+  },
+  {
+    "id": 2100399,
+    "subject": "Raciocínio Lógico",
+    "topic": "Análise combinatória e probabilidade",
+    "prompt": "Uma senha tem três algarismos de 0 a 9, com repetição permitida, depois um dos símbolos $, @, # ou &, e por fim duas letras minúsculas distintas dentre 26. É possível formar mais de 3 milhões de senhas.",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "O princípio multiplicativo dá 10 × 10 × 10 × 4 × 26 × 25 = 2.600.000 senhas. A segunda letra tem uma opção a menos, pois não pode repetir a primeira.",
+    "source": "Estratégia Concursos · simulado 07 gab (05/04/2025) · questão 19, p. 6 do PDF · adaptação com resolução própria"
+  },
+  {
+    "id": 2100400,
+    "subject": "Raciocínio Lógico",
+    "topic": "Equivalências e negações lógicas",
+    "prompt": "A negação de ∀x ((x + 3 < 5) ∧ (x + 7 ≥ 1)) é ∀x ((x + 3 ≥ 5) ∨ (x + 7 < 1)).",
+    "options": [
+      "Certo",
+      "Errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "A negação de um quantificador universal usa o existencial. A lei de De Morgan transforma a conjunção numa disjunção de negações. O resultado é ∃x ((x + 3 ≥ 5) ∨ (x + 7 < 1)).",
+    "source": "Estratégia Concursos · simulado 06 gab (30/03/2025) · questão 22, p. 8 do PDF · adaptação com resolução própria"
   }
 ]
