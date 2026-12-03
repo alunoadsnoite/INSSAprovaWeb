@@ -3,6 +3,7 @@ import {useEffect,useRef,useState} from 'react';
 import {Home,BookOpen,ListChecks,BarChart3,CalendarDays,CreditCard,Download,Flame,Check,X,Search,Menu,LogOut,Shield,LockKeyhole,Settings,Copy,Play,CheckCircle2,Bookmark,Timer,RefreshCw,LoaderCircle,FileDown,Globe,Trophy,Zap,Sparkles,Scale,Monitor,Brain,Info,Upload,Target,ChevronDown,GraduationCap} from 'lucide-react';
 import type {Question,Attempt,StudyState,Identity,Billing} from '@/lib/types';
 import catalog from '@/data/catalog.json';
+import encouragement from '@/data/encouragement.json';
 import {synchronizeProgress} from '@/lib/progress-cloud';
 import { toSyncedAttempt, validSyncedAttempt } from '@/lib/progress-sync';
 import {hydrateSyncedAttempts,mergeAttempts} from '@/lib/progress-merge';
@@ -19,6 +20,104 @@ const empty=():StudyState=>({attempts:[],favorites:[],goal:30,examDate:day(new D
 function percent(a:number,b:number){return b?Math.round(a/b*100):0}
 function finiteDate(value:string){return new Date(value+'T12:00:00')}
 function Banner({children}:{children:React.ReactNode}){return <div className="notice"><Info size={17}/><span>{children}</span></div>}
+const motivationOffset = {
+ home:0, before:7, after:14, goal:21
+} as const;
+
+type Place = keyof typeof motivationOffset;
+type Category = keyof typeof encouragement;
+
+const categories: Category[] = [
+ 'bible', 'motivational', 'reformed'
+];
+
+const categoryLabels = {
+ bible:'Mensagens bíblicas',
+ motivational:'Mensagens motivacionais',
+ reformed:'Reflexões cristãs reformadas'
+};
+
+const placeLabels = {
+ home:'Tela inicial',
+ before:'Antes das sessões',
+ after:'Após as sessões',
+ goal:'Ao atingir a meta diária'
+};
+
+function selectedCategories(state:StudyState):Category[]{
+ return categories.filter(c =>
+  state.encouragementTypes
+   ? state.encouragementTypes.includes(c)
+   : state.motivationalMessages!==false && c!=='reformed'
+ );
+}
+
+function Motivation({place,state}:{
+ place:Place;
+ state:StudyState;
+}){
+ const [now,setNow]=useState(()=>new Date());
+
+ useEffect(()=>{
+  const timer=setInterval(()=>setNow(new Date()),30000);
+  return ()=>clearInterval(timer);
+ },[]);
+
+ const selected=selectedCategories(state);
+
+ if(!selected.length ||
+    state.encouragementPlaces?.[place]===false) return null;
+
+ const epochDay=Math.floor(
+  Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000
+ );
+
+ const day=epochDay+motivationOffset[place];
+ const mod=(n:number,m:number)=>((n%m)+m)%m;
+ const type=selected[mod(day,selected.length)];
+ const index=Math.floor(day/selected.length);
+
+ let message='';
+ let reference='';
+ let source='';
+
+ if(type==='bible'){
+  const item=encouragement.bible[
+   mod(index,encouragement.bible.length)
+  ];
+  message=item.message;
+  reference=item.reference+' · Paráfrase';
+ }else if(type==='reformed'){
+  const item=encouragement.reformed[
+   mod(index,encouragement.reformed.length)
+  ];
+  message=item.message;
+  reference=item.author+' · Paráfrase';
+  source=item.source;
+ }else{
+  message=encouragement.motivational[
+   mod(index,encouragement.motivational.length)
+  ];
+ }
+
+ return <div className="notice study-motivation">
+  <Sparkles size={20} aria-hidden="true"/>
+  <div className="encouragement-content">
+   <strong>{place==='goal'
+    ? 'Meta diária conquistada!'
+    : type==='bible'
+     ? 'Palavra de incentivo'
+     : type==='reformed'
+      ? 'Reflexão cristã reformada'
+      : 'Mensagem de incentivo'}</strong>
+   <p>{message}</p>
+   {reference&&<small>{reference}</small>}
+   {source&&<a href={source} target="_blank"
+    rel="noopener noreferrer">Consultar fonte</a>}
+  </div>
+ </div>;
+}
+
 export default function StudyApp(){
  const [tab,setTab]=useState('home');const [mobile,setMobile]=useState(false);const [state,setState]=useState<StudyState>(empty);const [ready,setReady]=useState(false);const [loadedKey,setLoadedKey]=useState('');const [me,setMe]=useState<Identity|null>(null);const [toast,setToast]=useState('');const [busy,setBusy]=useState(false);const [modal,setModal]=useState<string|null>(null);const [exitTab,setExitTab]=useState<string|null>(null);const [installEvent,setInstallEvent]=useState<any>(null);const [offline,setOffline]=useState(false);
  const [subject,setSubject]=useState('');const [topic,setTopic]=useState('');const [level,setLevel]=useState('');const [search,setSearch]=useState('');const [size,setSize]=useState(10);const [poolCount,setPoolCount]=useState<number|null>(null);
@@ -85,6 +184,7 @@ export default function StudyApp(){
   return watchAccess(uid,()=>{void loadMe();});
  },[me?.user?.id,me?.admin]);
  const storageKey='inssaprovaweb-v1-'+(me?.user?.id||'visitante');
+ const showMotivation=ready&&loadedKey===storageKey&&selectedCategories(state).length>0;
  useEffect(()=>{setReady(false);try{const raw=localStorage.getItem(storageKey);const loaded=raw?JSON.parse(raw):empty();if(!Array.isArray(loaded.attempts)||!Array.isArray(loaded.favorites))throw new Error();setState({...empty(),...loaded});setGoalInput(String(loaded.goal||30));}catch{setState(empty());setStorageWarning(true)}setLoadedKey(storageKey);setReady(true);},[storageKey]);
  useEffect(()=>{if(ready&&loadedKey===storageKey){try{localStorage.setItem(storageKey,JSON.stringify(state));}catch{setStorageWarning(true)}}},[state,ready,storageKey,loadedKey]);
  useEffect(()=>{if(!toast)return;const t=setTimeout(()=>setToast(''),6000);return()=>clearTimeout(t)},[toast]);
@@ -155,10 +255,11 @@ setState(s=>accountKeyRef.current!==key?s:({...s,attempts:mergeAttempts(s.attemp
  {offline&&<Banner>Você está sem conexão. O histórico já salvo continua disponível nesta tela. Reconecte-se para carregar novas questões.</Banner>}
  {session? <>
   <div className="page-heading compact"><div><span className="eyebrow">{mode==='exam'?'SIMULADO RÁPIDO':'HORA DE PRATICAR'}</span><h1>{summary?'Sessão concluída':SHORT[question?.subject||'']||question?.subject}</h1></div><button className="button ghost" onClick={()=>{if(!summary&&mode==='exam'){setExitTab(null);setModal('exit');return;}setSession(null);setSummary(null);}}>Voltar aos estudos</button></div>
-  {summary?<div className="session-result card"><span className="result-icon"><Trophy size={38}/></span><span className="eyebrow">MAIS UM PASSO NA SUA PREPARAÇÃO</span><h2>O importante é continuar.</h2><p>Você acertou <strong>{summary.correct} de {summary.total}</strong> questões nesta sessão.</p><div className="result-stats"><div><b>{percent(summary.correct,summary.total)}%</b><span>Aproveitamento</span></div><div><b>{summary.exam?summary.correct-(summary.answers?.filter(a=>!a.correct).length||0):summary.total-summary.correct}</b><span>{summary.exam?'Pontos líquidos':'Oportunidades de revisão'}</span></div></div><button className="button primary" onClick={()=>{setSession(null);navigate('errors')}}><ListChecks size={18}/>Revisar meus erros</button><button className="button secondary" onClick={()=>{setSession(null);navigate('practice')}}>Praticar mais</button>{summary.exam&&summary.answers?.map(a=><div className={'exam-correction '+(a.correct?'right':'wrong')} key={a.id}><strong>{a.correct?'Certa':'Errada'} · {a.question.prompt}</strong><p>Gabarito: {a.question.options[a.question.correctIndex]}</p><p>{a.question.explanation}</p></div>)}</div>:question&&<div className="quiz-layout"><section className="quiz card"><div className="quiz-meta"><span className="tag teal">{question.difficulty}</span><span>Questão {position+1} de {session.length}</span><button className={'icon-button '+(state.favorites.includes(question.id)?'favorited':'')} onClick={()=>favorite(question.id)} aria-label={state.favorites.includes(question.id)?'Remover dos favoritos':'Favoritar questão'}><Bookmark size={21} fill={state.favorites.includes(question.id)?'currentColor':'none'}/></button></div><div className="thin-progress"><i style={{width:percent(position,session.length)+'%'}}/></div><p className="topic-label">{question.topic}</p><h2 className="question-prompt">{question.prompt}</h2><div className={'answers '+(question.options.length===2?'binary':'')}>{question.options.map((option,i)=><button key={i} disabled={revealed} className={'answer '+(selected===i?'selected ':'')+(revealed&&(i===question.correctIndex?'correct':selected===i?'incorrect':'')||'')} onClick={()=>setSelected(i)}><span className="answer-letter">{question.options.length===2?(i===0?'C':'E'):String.fromCharCode(65+i)}</span><span>{option}</span>{revealed&&i===question.correctIndex&&<Check size={20}/>}</button>)}</div>{mode!=='exam'&&!revealed&&<div className="confidence"><span>Como você se sente sobre a resposta?</span><div>{['Certeza','Dúvida','Chute'].map(c=><button key={c} className={confidence===c?'selected':''} onClick={()=>setConfidence(c)}>{c}</button>)}</div></div>}{revealed?<div className={'feedback '+(selected===question.correctIndex?'right':'wrong')}><strong>{selected===question.correctIndex?<CheckCircle2 size={20}/>:<Info size={20}/>} {selected===question.correctIndex?'Muito bem! Resposta correta.':'Essa vai para o caderno de erros.'}</strong><p>{question.explanation}</p>{question.legalReference&&<small>{question.legalReference}</small>}<small>Fonte: {question.source}</small></div>:null}<div className="quiz-footer">{mode==='exam'?<><button className="button secondary" disabled={position===0} onClick={()=>{setExamAnswers(a=>selected===null?a:{...a,[question.id]:selected});setPosition(p=>p-1);setSelected(examAnswers[session[position-1].id]??null)}}>Anterior</button><button className="button primary" disabled={selected===null} onClick={answer}>Marcar resposta</button></>:<button className="button primary" disabled={selected===null&&!revealed} onClick={revealed?next:answer}>{revealed?(position===session.length-1?'Concluir sessão':'Próxima questão'):'Conferir resposta'}{revealed?<Check size={18}/>:null}</button>}</div><p className="question-source">{question.source} · ID {question.id}</p></section><aside className="quiz-aside card"><span className="little-icon"><Timer size={20}/></span><h3>{mode==='exam'?'Seu simulado':'Seu ritmo, sua conquista'}</h3>{mode==='exam'?<><strong className="timer">{String(Math.floor(seconds/60)).padStart(2,'0')}:{String(seconds%60).padStart(2,'0')}</strong><p>+1 por acerto, −1 por erro. Em branco: zero. O comentário aparece ao entregar.</p><button className="button primary" onClick={()=>setModal('deliver')}>Entregar simulado</button></>:<><p>Leia com atenção. Entender a explicação é tão importante quanto acertar.</p><div className="aside-metric"><b>{done}/{goal}</b><span>da sua meta de hoje</span></div><p className="muted">As respostas são salvas a cada questão.</p></>}</aside></div>}
+  {summary?<div className="session-result card"><span className="result-icon"><Trophy size={38}/></span><span className="eyebrow">MAIS UM PASSO NA SUA PREPARAÇÃO</span><h2>Resultado da sessão</h2>{showMotivation&&<Motivation place="after" state={state}/>}<p>Você acertou <strong>{summary.correct} de {summary.total}</strong> questões nesta sessão.</p><div className="result-stats"><div><b>{percent(summary.correct,summary.total)}%</b><span>Aproveitamento</span></div><div><b>{summary.exam?summary.correct-(summary.answers?.filter(a=>!a.correct).length||0):summary.total-summary.correct}</b><span>{summary.exam?'Pontos líquidos':'Oportunidades de revisão'}</span></div></div><button className="button primary" onClick={()=>{setSession(null);navigate('errors')}}><ListChecks size={18}/>Revisar meus erros</button><button className="button secondary" onClick={()=>{setSession(null);navigate('practice')}}>Praticar mais</button>{summary.exam&&summary.answers?.map(a=><div className={'exam-correction '+(a.correct?'right':'wrong')} key={a.id}><strong>{a.correct?'Certa':'Errada'} · {a.question.prompt}</strong><p>Gabarito: {a.question.options[a.question.correctIndex]}</p><p>{a.question.explanation}</p></div>)}</div>:question&&<div className="quiz-layout"><section className="quiz card"><div className="quiz-meta"><span className="tag teal">{question.difficulty}</span><span>Questão {position+1} de {session.length}</span><button className={'icon-button '+(state.favorites.includes(question.id)?'favorited':'')} onClick={()=>favorite(question.id)} aria-label={state.favorites.includes(question.id)?'Remover dos favoritos':'Favoritar questão'}><Bookmark size={21} fill={state.favorites.includes(question.id)?'currentColor':'none'}/></button></div><div className="thin-progress"><i style={{width:percent(position,session.length)+'%'}}/></div><p className="topic-label">{question.topic}</p><h2 className="question-prompt">{question.prompt}</h2><div className={'answers '+(question.options.length===2?'binary':'')}>{question.options.map((option,i)=><button key={i} disabled={revealed} className={'answer '+(selected===i?'selected ':'')+(revealed&&(i===question.correctIndex?'correct':selected===i?'incorrect':'')||'')} onClick={()=>setSelected(i)}><span className="answer-letter">{question.options.length===2?(i===0?'C':'E'):String.fromCharCode(65+i)}</span><span>{option}</span>{revealed&&i===question.correctIndex&&<Check size={20}/>}</button>)}</div>{mode!=='exam'&&!revealed&&<div className="confidence"><span>Como você se sente sobre a resposta?</span><div>{['Certeza','Dúvida','Chute'].map(c=><button key={c} className={confidence===c?'selected':''} onClick={()=>setConfidence(c)}>{c}</button>)}</div></div>}{revealed?<div className={'feedback '+(selected===question.correctIndex?'right':'wrong')}><strong>{selected===question.correctIndex?<CheckCircle2 size={20}/>:<Info size={20}/>} {selected===question.correctIndex?'Muito bem! Resposta correta.':'Essa vai para o caderno de erros.'}</strong><p>{question.explanation}</p>{question.legalReference&&<small>{question.legalReference}</small>}<small>Fonte: {question.source}</small></div>:null}<div className="quiz-footer">{mode==='exam'?<><button className="button secondary" disabled={position===0} onClick={()=>{setExamAnswers(a=>selected===null?a:{...a,[question.id]:selected});setPosition(p=>p-1);setSelected(examAnswers[session[position-1].id]??null)}}>Anterior</button><button className="button primary" disabled={selected===null} onClick={answer}>Marcar resposta</button></>:<button className="button primary" disabled={selected===null&&!revealed} onClick={revealed?next:answer}>{revealed?(position===session.length-1?'Concluir sessão':'Próxima questão'):'Conferir resposta'}{revealed?<Check size={18}/>:null}</button>}</div><p className="question-source">{question.source} · ID {question.id}</p></section><aside className="quiz-aside card"><span className="little-icon"><Timer size={20}/></span><h3>{mode==='exam'?'Seu simulado':'Seu ritmo, sua conquista'}</h3>{mode==='exam'?<><strong className="timer">{String(Math.floor(seconds/60)).padStart(2,'0')}:{String(seconds%60).padStart(2,'0')}</strong><p>+1 por acerto, −1 por erro. Em branco: zero. O comentário aparece ao entregar.</p><button className="button primary" onClick={()=>setModal('deliver')}>Entregar simulado</button></>:<>{position===0&&showMotivation&&<Motivation place="before" state={state}/>}<div className="aside-metric"><b>{done}/{goal}</b><span>da sua meta de hoje</span></div><p className="muted">As respostas são salvas a cada questão.</p></>}</aside></div>}
  </>:tab==='home'?<>
   <div className="page-heading"><div><span className="eyebrow">SUA JORNADA CONTINUA</span><h1>Olá{me?.user?.name?', '+me.user.name.split(' ')[0]:', estudante'}<span className="greeting-dot">.</span> Vamos avançar?</h1><p>Cada questão é um passo mais perto da sua aprovação.</p></div><span className="date-label"><CalendarDays size={17}/>{new Date().toLocaleDateString('pt-BR',{day:'numeric',month:'long'})}</span></div>
-  <div className="hero-grid"><section className="hero"><span className="tag hero-tag"><Sparkles size={14}/>FOCO NO QUE IMPORTA</span><h2>Um pouco hoje.<br/><span>Mais perto da aprovação.</span></h2><p>Transforme sua preparação em pequenos passos.<br className="desktop-break"/> Seu próximo começa com uma questão.</p><button className="button primary" disabled={busy} onClick={()=>{setSubject('');setTopic('');startSession('')}}><Play size={17} fill="currentColor"/>{busy?'Preparando…':'Começar a estudar'}</button><div className="hero-art" aria-hidden="true"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="orbit orbit-three"/><div className="hero-book"><BookOpen size={65} strokeWidth={1.6}/><span><Check size={24} strokeWidth={3}/></span></div><span className="art-spark s1">✦</span><span className="art-spark s2">✦</span></div></section><section className="goal-card card"><div className="section-title"><h3>Meta de hoje</h3><Target size={19}/></div><div className="goal-content"><div className="donut" style={{'--progress':Math.min(100,percent(done,goal))+'%'} as React.CSSProperties}><div><b>{done}<small>/{goal}</small></b><span>questões</span></div></div><p>{done>=goal?'Meta concluída. Muito bem!':<>Faltam <strong>{goal-done} questões</strong><br/>para fechar o dia.</>}</p></div><button className="text-button" onClick={()=>navigate('plan')}>Ajustar minha meta</button></section></div>
+  {showMotivation&&<Motivation place="home" state={state}/>}
+  <div className="hero-grid"><section className="hero"><span className="tag hero-tag"><Sparkles size={14}/>FOCO NO QUE IMPORTA</span><h2>Um pouco hoje.<br/><span>Mais perto da aprovação.</span></h2><p>Transforme sua preparação em pequenos passos.<br className="desktop-break"/> Seu próximo começa com uma questão.</p><button className="button primary" disabled={busy} onClick={()=>{setSubject('');setTopic('');startSession('')}}><Play size={17} fill="currentColor"/>{busy?'Preparando…':'Começar a estudar'}</button><div className="hero-art" aria-hidden="true"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="orbit orbit-three"/><div className="hero-book"><BookOpen size={65} strokeWidth={1.6}/><span><Check size={24} strokeWidth={3}/></span></div><span className="art-spark s1">✦</span><span className="art-spark s2">✦</span></div></section><section className="goal-card card"><div className="section-title"><h3>Meta de hoje</h3><Target size={19}/></div><div className="goal-content"><div className="donut" style={{'--progress':Math.min(100,percent(done,goal))+'%'} as React.CSSProperties}><div><b>{done}<small>/{goal}</small></b><span>questões</span></div></div><p>{done>=goal?'Meta concluída. Muito bem!':<>Faltam <strong>{goal-done} questões</strong><br/>para fechar o dia.</>}</p></div>{done>=goal&&showMotivation&&<Motivation place="goal" state={state}/>}<button className="text-button" onClick={()=>navigate('plan')}>Ajustar minha meta</button></section></div>
   <div className="stat-grid"><div className="stat-card"><span className="stat-icon teal"><CheckCircle2 size={21}/></span><div><b>{state.attempts.length.toLocaleString('pt-BR')}</b><span>Questões respondidas</span></div></div><div className="stat-card"><span className="stat-icon blue"><BarChart3 size={21}/></span><div><b>{state.attempts.length?accuracy+'%':'—'}</b><span>Seu aproveitamento</span></div></div><div className="stat-card"><span className="stat-icon amber"><Flame size={22}/></span><div><b>{streak} <small>{streak===1?'dia':'dias'}</small></b><span>Sequência de estudos</span></div></div><div className="stat-card"><span className="stat-icon purple"><BookOpen size={21}/></span><div><b>{catalog.total.toLocaleString('pt-BR')}</b><span>Questões no banco completo</span></div></div></div>
   <div className="dashboard-columns"><div><section className="card disciplines-card"><div className="section-heading"><div><h2>O que vamos estudar?</h2><p>Escolha uma disciplina e mantenha o ritmo.</p></div><button className="text-button" onClick={()=>{setSubject('');navigate('practice')}}>Ver todas</button></div><div className="discipline-list">{SUBJECTS.map((s,i)=>{const Icon=ICONS[i];const count=catalog.subjects.find(x=>x.name===s)?.count||0;const attempted=new Set(state.attempts.filter(a=>a.question.subject===s).map(a=>a.question.id)).size;return <button className="discipline-row" key={s} onClick={()=>{setSubject(s);setTopic('');navigate('practice')}}><span className={'discipline-icon '+COLORS[i]}><Icon size={22}/></span><span className="discipline-description"><strong>{SHORT[s]||s}{i===0&&<span className="priority-label">PRIORIDADE</span>}</strong><small>{count.toLocaleString('pt-BR')} questões disponíveis</small></span><span className="discipline-progress"><span>{percent(attempted,count)}%</span><span className="progress-line"><i style={{width:percent(attempted,count)+'%'}}/></span></span><span className="row-action"><Play size={15}/></span></button>})}</div></section><div className="quick-actions"><button onClick={()=>navigate('errors')}><span className="stat-icon rose"><RefreshCw size={22}/></span><span><strong>Aprenda com seus erros</strong><small>{errors.length?`${errors.length} ${errors.length===1?'questão':'questões'} para revisar`:'Seu caderno se forma a cada tentativa'}</small></span></button><button onClick={()=>startSession('',true)} disabled={busy}><span className="stat-icon blue"><Timer size={22}/></span><span><strong>Teste seus conhecimentos</strong><small>Simulado rápido · 20 questões</small></span></button></div></div><div className="right-column"><section className="card activity-card"><div className="section-title"><h3>Sua constância</h3><span className="tag neutral">7 dias</span></div><div className="activity-head"><b>{state.attempts.filter(a=>new Date(a.date).getTime()>Date.now()-7*86400000).length}</b><span>{state.attempts.filter(a=>new Date(a.date).getTime()>Date.now()-7*86400000).length===1?'questão nesta semana':'questões nesta semana'}</span></div><div className="week-chart">{Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const count=state.attempts.filter(a=>day(new Date(a.date))===day(d)).length;const max=Math.max(goal,...Array.from({length:7},(_,j)=>{const x=new Date();x.setDate(x.getDate()-6+j);return state.attempts.filter(a=>day(new Date(a.date))===day(x)).length}));return <div className={i===6?'current':''} key={i}><div className="bar-track"><i title={`${count} questões`} style={{height:Math.max(4,count/max*90)+'px'}}/></div><span>{['D','S','T','Q','Q','S','S'][d.getDay()]}</span></div>})}</div><div className="activity-footer"><span className="dot"/><span>{state.attempts.length?'Continue construindo seu hábito.':'Hoje é um ótimo dia para começar.'}</span></div></section><section className="exam-card"><span className="stat-icon teal"><CalendarDays size={22}/></span><span className="eyebrow">SEU HORIZONTE</span><h3>{daysLeft} <span>dias para se preparar</span></h3><p>Uma meta clara. Um plano possível. Um dia de cada vez.</p><span className="estimate-label">Data estimada · {finiteDate(state.examDate).toLocaleDateString('pt-BR')}</span><button className="button secondary" onClick={()=>navigate('plan')}>Ver meu plano</button></section><div className="small-note"><Shield size={18}/><p>Seu progresso fica neste aparelho.<br/><button className="text-button" onClick={exportBackup}>Exportar um backup</button></p></div></div></div>
  </>:tab==='practice'?<>
@@ -177,7 +278,48 @@ setState(s=>accountKeyRef.current!==key?s:({...s,attempts:mergeAttempts(s.attemp
   <section className="card recent-card"><div className="section-heading"><div><h2>Últimas respostas</h2><p>Seu histórico mais recente neste aparelho.</p></div></div>{state.attempts.length?state.attempts.slice(-12).reverse().map(a=><div className="history-row" key={a.id}><span className={'stat-icon '+(a.correct?'teal':'rose')}>{a.correct?<Check size={18}/>:<X size={18}/>}</span><div><strong>{a.question.prompt}</strong><small>{SHORT[a.question.subject]||a.question.subject} · {new Date(a.date).toLocaleDateString('pt-BR')}</small></div><span className="tag neutral">{a.confidence}</span></div>):<div className="inline-empty">Sua primeira resposta será o começo deste histórico.</div>}</section>
  </>:tab==='plan'?<>
   <div className="page-heading"><div><span className="eyebrow">UM PLANO QUE CABE NA SUA VIDA</span><h1>Consistência vale mais que pressa.</h1><p>Organize sua meta e avance com um objetivo claro.</p></div><span className="tag teal">{daysLeft} dias de preparação</span></div>
-  <div className="plan-layout"><section className="card settings-card"><span className="stat-icon teal"><Target size={24}/></span><h2>Sua meta diária</h2><p>Uma quantidade possível. Todos os dias.</p><label>Questões por dia<input type="number" min="1" max="500" value={goalInput} onChange={e=>setGoalInput(e.target.value)}/></label><button className="button primary" onClick={()=>{const n=Number(goalInput);if(!Number.isInteger(n)||n<1||n>500){notify('Escolha entre 1 e 500 questões por dia.');return;}setState(s=>({...s,goal:n,progressive:false}));notify('Meta atualizada. A progressão automática foi desativada.')}}>Salvar minha meta</button><div className="settings-divider"/><label>Data estimada da prova<input type="date" value={state.examDate} min={today} onChange={e=>{if(e.target.value)setState(s=>({...s,examDate:e.target.value}))}}/></label><p className="help-text">Uma estimativa para organizar seus estudos. Não é uma data oficial do concurso.</p></section><section className="card progressive-card"><span className="tag teal"><Sparkles size={14}/>PLANO PROGRESSIVO</span><h2>210 dias.<br/>Um passo de cada vez.</h2><p>Comece com uma carga leve e aumente o ritmo conforme a prova se aproxima.</p><div className="phases"><div><span className="phase-marker"/><div><strong>Construir a base</strong><small>Primeiros 30 dias</small></div><b>30<small>questões/dia</small></b></div><div><span className="phase-marker"/><div><strong>Ganhar consistência</strong><small>Próximos 120 dias</small></div><b>50<small>questões/dia</small></b></div><div><span className="phase-marker"/><div><strong>Consolidar e revisar</strong><small>Últimos 60 dias</small></div><b>60<small>questões/dia</small></b></div></div><div className="plan-total"><strong>10.500</strong><span>resoluções de referência, incluindo revisões.<br/>O volume não garante classificação.</span></div><button className="button primary" onClick={()=>{setState(s=>({...s,progressive:true,startDate:today,examDate:day(new Date(Date.now()+210*86400000))}));notify('Plano de 210 dias ativado. Sua meta de hoje é 30 questões.')}}>{state.progressive?'Reiniciar plano de 210 dias':'Ativar plano de 210 dias'}</button>{state.progressive&&<span className="active-message"><CheckCircle2 size={16}/>Plano ativo · meta de hoje: {goal} questões</span>}</section></div><Banner>Dedique aproximadamente 60% da prática a Previdenciário. Inclua erros e acertos com dúvida nas revisões. Um dia perdido não acumula automaticamente toda a carga no seguinte.</Banner>
+  <div className="plan-layout"><section className="card settings-card"><span className="stat-icon teal"><Target size={24}/></span><h2>Sua meta diária</h2><p>Uma quantidade possível. Todos os dias.</p><label>Questões por dia<input type="number" min="1" max="500" value={goalInput} onChange={e=>setGoalInput(e.target.value)}/></label><button className="button primary" onClick={()=>{const n=Number(goalInput);if(!Number.isInteger(n)||n<1||n>500){notify('Escolha entre 1 e 500 questões por dia.');return;}setState(s=>({...s,goal:n,progressive:false}));notify('Meta atualizada. A progressão automática foi desativada.')}}>Salvar minha meta</button><div className="settings-divider"/><label>Data estimada da prova<input type="date" value={state.examDate} min={today} onChange={e=>{if(e.target.value)setState(s=>({...s,examDate:e.target.value}))}}/></label><p className="help-text">Uma estimativa para organizar seus estudos. Não é uma data oficial do concurso.</p></section><section className="card progressive-card"><span className="tag teal"><Sparkles size={14}/>PLANO PROGRESSIVO</span><h2>210 dias.<br/>Um passo de cada vez.</h2><p>Comece com uma carga leve e aumente o ritmo conforme a prova se aproxima.</p><div className="phases"><div><span className="phase-marker"/><div><strong>Construir a base</strong><small>Primeiros 30 dias</small></div><b>30<small>questões/dia</small></b></div><div><span className="phase-marker"/><div><strong>Ganhar consistência</strong><small>Próximos 120 dias</small></div><b>50<small>questões/dia</small></b></div><div><span className="phase-marker"/><div><strong>Consolidar e revisar</strong><small>Últimos 60 dias</small></div><b>60<small>questões/dia</small></b></div></div><div className="plan-total"><strong>10.500</strong><span>resoluções de referência, incluindo revisões.<br/>O volume não garante classificação.</span></div><button className="button primary" onClick={()=>{setState(s=>({...s,progressive:true,startDate:today,examDate:day(new Date(Date.now()+210*86400000))}));notify('Plano de 210 dias ativado. Sua meta de hoje é 30 questões.')}}>{state.progressive?'Reiniciar plano de 210 dias':'Ativar plano de 210 dias'}</button>{state.progressive&&<span className="active-message"><CheckCircle2 size={16}/>Plano ativo · meta de hoje: {goal} questões</span>}</section></div>
+  <section className="card encouragement-settings">
+ <h2>Mensagens de incentivo</h2>
+ <p>Personalize as mensagens da sua preparação.</p>
+ {categories.map(c=>
+  <label className="checkbox" key={c}>
+   <input type="checkbox"
+    checked={selectedCategories(state).includes(c)}
+    onChange={e=>{
+     const checked=e.target.checked;
+     setState(s=>({
+      ...s,
+      encouragementTypes:checked
+       ? [...selectedCategories(s),c]
+       : selectedCategories(s).filter(x=>x!==c)
+     }));
+    }}/>
+   {categoryLabels[c]}
+  </label>
+ )}
+ <div className="settings-divider"/>
+ <h3>Onde exibir</h3>
+ {(Object.keys(placeLabels) as Place[]).map(p=>
+  <label className="checkbox" key={p}>
+   <input type="checkbox"
+    checked={state.encouragementPlaces?.[p]!==false}
+    disabled={!selectedCategories(state).length}
+    onChange={e=>{
+     const checked=e.target.checked;
+     setState(s=>({
+      ...s,
+      encouragementPlaces:{
+       ...s.encouragementPlaces,[p]:checked
+      }
+     }));
+    }}/>
+   {placeLabels[p]}
+  </label>
+ )}
+ <small>94 mensagens disponíveis offline.</small>
+</section>
+  <Banner>Dedique aproximadamente 60% da prática a Previdenciário. Inclua erros e acertos com dúvida nas revisões. Um dia perdido não acumula automaticamente toda a carga no seguinte.</Banner>
  </>:tab==='admin'&&me?.admin?<>
   <div className="page-heading"><div><span className="eyebrow">PAINEL DO ADMINISTRADOR</span><h1>Seu conteúdo. Seu negócio.</h1><p>Configure a cobrança e libere os acessos após conferir os pagamentos na sua conta.</p></div><button className="button secondary" onClick={loadAdmin}><RefreshCw size={17}/>Atualizar</button></div>
   {billingForm&&<section className="card admin-settings"><div className="section-heading"><div><h2>Configuração de acesso</h2><p>O Pix é direto para sua conta. A confirmação é feita por você.</p></div><span className={'tag '+(billingForm.enabled?'teal':'amber')}>{billingForm.enabled?'Vendas abertas':'Vendas ainda fechadas'}</span></div><div className="filter-grid"><label>Preço (R$)<input value="20,00" readOnly/></label><label>Duração em dias (0 = sem prazo)<input value="Sem vencimento" readOnly/></label><label>Chave Pix<input value={billingForm.pixKey} placeholder="E-mail, celular, CPF ou chave aleatória" onChange={e=>setBillingForm({...billingForm,pixKey:e.target.value})}/></label><label>Nome do recebedor<input value={billingForm.recipient} onChange={e=>setBillingForm({...billingForm,recipient:e.target.value})}/></label><label>Cidade do recebedor<input value={billingForm.city} onChange={e=>setBillingForm({...billingForm,city:e.target.value})}/></label></div><Banner>O login utiliza Firebase Authentication. Habilite o provedor Google no projeto e mantenha este endereço entre os domínios autorizados.</Banner><label className="checkbox"><input type="checkbox" checked={billingForm.enabled} onChange={e=>setBillingForm({...billingForm,enabled:e.target.checked})}/>Abrir vendas depois de preencher e testar os dados</label><button className="button primary" disabled={busy} onClick={async()=>{setBusy(true);try{const amount=Math.round(Number(amountInput.replace(',','.'))*100);if(!Number.isFinite(amount))throw new Error('Informe um preço válido.');await api('admin/settings',{...billingForm,amount});await loadMe();notify('Configuração salva.');}catch(e){notify((e as Error).message)}finally{setBusy(false)}}}>Salvar configuração</button></section>}

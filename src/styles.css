@@ -11,3 +11,43 @@
 .nav-item{font-size:14px}.brand small{font-size:9px}.profile strong{font-size:14px}.profile small{font-size:12px}.sidebar-note strong{font-size:14px}.sidebar-note p{font-size:12px}.install-sidebar{font-size:13px}.breadcrumb{font-size:13px}.top-install{font-size:12px}.page-heading p{font-size:14px}.hero p{font-size:14px;max-width:360px}.hero .button,.button{font-size:14px}.section-title h3{font-size:15px}.goal-content p{font-size:13px}.goal-card>.text-button{font-size:12px}.stat-card div>span{font-size:12px;white-space:normal;line-height:1.5}.section-heading h2{font-size:18px}.section-heading p{font-size:13px}.section-heading .text-button{font-size:12px}.discipline-description strong{font-size:14px}.discipline-description small{font-size:12px}.discipline-progress{font-size:12px}.activity-head>span{font-size:12px}.activity-footer{font-size:11px}.week-chart>div{font-size:12px}.exam-card p{font-size:13px}.exam-card h3>span{font-size:13px}.estimate-label{font-size:11px}.exam-card .button{font-size:13px}.quick-actions strong{font-size:13px}.quick-actions small{font-size:11px}.small-note p,.small-note .text-button{font-size:12px}.footer p,.footer>span,.footer>button{font-size:11px}.text-button{font-size:13px}.filter-launch>span{font-size:14px}.filter-bottom label,label{font-size:14px}.segmented button{font-size:14px}.checkbox{font-size:13px}.subject-card h3{font-size:17px}.subject-card p{font-size:13px}.subject-card .text-button{font-size:13px}.performance-row strong,.performance-row>span{font-size:14px}.performance-row small{font-size:12px}.history-row strong{font-size:14px}.history-row small{font-size:12px}.quiz-meta,.topic-label{font-size:13px}.confidence,.confidence button{font-size:12px}.quiz-aside p{font-size:14px}.error-card>p{font-size:13px}.help-text{font-size:12px!important}.phases strong{font-size:14px}.phases small{font-size:12px}.phases b small{font-size:11px}.plan-total>span{font-size:12px}.account-card>p,.backup-card>p{font-size:14px}.notice code{font-size:12px}.payment-admin-row small{font-size:12px}.exam-card .eyebrow{font-size:9px}.priority-label{font-size:8px}.toast{font-size:14px}
 @media(max-width:740px){.hero-art{opacity:.28;right:-60px}.hero h2{font-size:28px}.hero p{max-width:280px}.goal-content p{font-size:13px}.goal-card>.text-button{font-size:12px}.quick-actions{grid-template-columns:1fr}.quick-actions>button{padding:15px;gap:12px}.quick-actions strong{font-size:14px}.quick-actions small{font-size:12px}.discipline-progress{width:54px;gap:6px}.discipline-progress .progress-line{min-width:25px}.stat-card div>span{font-size:11px}.section-heading h2{font-size:16px}.section-heading p{font-size:12px}.discipline-description strong{font-size:13px}.discipline-description small{font-size:11px}.activity-card .section-title h3{font-size:13px}.activity-head>span{font-size:11px}.activity-footer{font-size:10px}.exam-card h3>span,.exam-card p{font-size:12px}.performance-row strong,.performance-row>span{font-size:12px}.performance-row small{font-size:11px}.page-heading>.button{font-size:12px}.quiz-footer .button{font-size:14px}.empty-state p{font-size:14px}.footer p{font-size:10px}.filter-launch>span{font-size:13px}}
 .brand small{max-width:150px;font-size:8px;letter-spacing:1px;overflow:hidden}
+
+.study-motivation { color: var(--ink); }
+.quiz-aside .study-motivation, .goal-card .study-motivation, .session-result .study-motivation { margin: 12px 0; text-align: left; }
+.goal-card .study-motivation { width: 100%; }
+.study-motivation-setting { margin: 16px 0; }
+
+/* Mensagens de incentivo */
+.study-motivation {
+  align-items: flex-start;
+  border-left: 4px solid #16a34a;
+}
+
+.encouragement-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.encouragement-content p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.encouragement-content small {
+  opacity: .8;
+}
+
+.encouragement-content a {
+  font-size: .85rem;
+  text-decoration: underline;
+}
+
+.encouragement-settings {
+  margin: 20px 0;
+}
+
+.encouragement-settings .checkbox {
+  margin: 12px 0;
+}
