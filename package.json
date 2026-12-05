@@ -7,8 +7,9 @@
     "dev": "vite --host 127.0.0.1",
     "prepare:bank": "node scripts/prepare-bank.mjs",
     "build": "npm run prepare:bank && tsc --noEmit && vite build",
-    "test": "node --test tests/bank.test.mjs tests/pix.test.mjs",
+    "test": "node --test tests/bank.test.mjs tests/pix.test.mjs tests/daily-question.test.mjs",
     "test:rules": "firebase emulators:exec --only firestore --project demo-inssaprovaweb \"node --test tests/firestore.test.mjs\"",
+    "test:integration": "firebase emulators:exec --only auth,firestore --project demo-inssaprovaweb \"node --test tests/firestore-integration.test.mjs\"",
     "deploy": "firebase deploy --only hosting,firestore:rules,firestore:indexes"
   },
   "dependencies": {

@@ -1,0 +1,266 @@
+[
+  {
+    "id": "cf88",
+    "title": "Constituição Federal de 1988",
+    "description": "Seguridade Social, arts. 194 a 204",
+    "sourceUrl": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+    "updatedAt": "28/11/2026",
+    "articleCount": 11,
+    "sha256": "2529e24078c7421ea5d84543c114ee8c23ffffa5289d0000bbc3f869cfa117e0"
+  },
+  {
+    "id": "codigo-penal",
+    "title": "Código Penal",
+    "description": "Crimes previdenciários, arts. 168-A e 337-A",
+    "sourceUrl": "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html",
+    "updatedAt": "28/11/2026",
+    "articleCount": 2,
+    "sha256": "cca6beba4f83acfd86376056f7269786678f82c431733f802622f40a56f389b7"
+  },
+  {
+    "id": "decreto10188",
+    "title": "Decreto nº 10.188/2019",
+    "description": "Compensação financeira entre regimes previdenciários",
+    "sourceUrl": "https://www2.camara.leg.br/legin/fed/decret/2019/decreto-10188-20-dezembro-2019-789633-publicacaooriginal-159745-pe.html",
+    "updatedAt": "28/11/2026",
+    "articleCount": 28,
+    "sha256": "a80d7a3bc841add29cd44df3449167f4977d8fb5aa3f60adb7f71cac09a9e660"
+  },
+  {
+    "id": "decreto1171",
+    "title": "Decreto nº 1.171/1994",
+    "description": "Aprova o Código de Ética do Servidor Público Civil do Poder Executivo Federal.",
+    "sourceUrl": "https://www.planalto.gov.br/ccivil_03/decreto/d1171.htm",
+    "updatedAt": "28/11/2026",
+    "articleCount": 0
+  },
+  {
+    "id": "decreto3048",
+    "title": "Decreto nº 3.048/1999",
+    "description": "Regulamento da Previdência Social",
+    "sourceUrl": "https://www2.camara.leg.br/legin/fed/decret/1999/decreto-3048-6-maio-1999-368532-normaatualizada-pe.html",
+    "updatedAt": "28/11/2026",
+    "articleCount": 455,
+    "sha256": "0729066e641e2d3d0d569fd3c9a7d52498a96a6607ea91f2d3a8355ced4c029b"
+  },
+  {
+    "id": "decreto6214",
+    "title": "Decreto nº 6.214/2007",
+    "description": "Regulamentação do BPC",
+    "sourceUrl": "https://www2.camara.leg.br/legin/fed/decret/2007/decreto-6214-26-setembro-2007-560259-normaatualizada-pe.html",
+    "updatedAt": "28/11/2026",
+    "articleCount": 64,
+    "sha256": "fa172aea702b66be7f3eedb34d7406451834ff83e79e924c85b5977c9cd6c6ce"
+  },
+  {
+    "id": "decreto8424",
+    "title": "Decreto nº 8.424/2015",
+    "description": "Regulamentação do seguro-defeso",
+    "sourceUrl": "https://www2.camara.leg.br/legin/fed/decret/2015/decreto-8424-31-marco-2015-780438-normaatualizada-pe.html",
+    "updatedAt": "28/11/2026",
+    "articleCount": 17,
+    "sha256": "f1e21a9c86968def1c2ea69567225a906320ab653b9d1b7ae7a60050a085cc88"
+  },
+  {
+    "id": "ec103",
+    "title": "Emenda Constitucional nº 103/2019",
+    "description": "Reforma da Previdência",
+    "sourceUrl": "https://www2.camara.leg.br/legin/fed/emecon/2019/emendaconstitucional-103-12-novembro-2019-789412-publicacaooriginal-159409-pl.html",
+    "updatedAt": "28/11/2026",
+    "articleCount": 36,
+    "sha256": "e7cb1baf11278be8aff77986bbf5b7a4006be4036b2be7b6d26c51795ef55b3b"
+  },
+  {
+    "id": "in128",
+    "title": "Instrução Normativa PRES/INSS nº 128/2022",
+    "description": "Normas e procedimentos administrativos previdenciários",
+    "sourceUrl": "https://portalin.inss.gov.br/in/540",
+    "updatedAt": "28/11/2026",
+    "articleCount": 708,
+    "sha256": "6bcf6ccd248facedd42edd63e8fc44db67fc57bca8fd0c1688934c7362ccb7e6"
+  },
+  {
+    "id": "lc142",
+    "title": "Lei Complementar nº 142/2013",
+    "description": "Aposentadoria da pessoa com deficiência",
+    "sourceUrl": "https://www2.camara.leg.br/legin/fed/leicom/2013/leicomplementar-142-8-maio-2013-775948-publicacaooriginal-139758-pl.html",
+    "updatedAt": "28/11/2026",
+    "articleCount": 11,
+    "sha256": "95a2d095e0ee799414de26edb9f0d005888cefe8fd3b652b73e464b2553c6ad0"
+  },
+  {
+    "id": "lei10559",
+    "title": "Lei nº 10.559/2002",
+    "description": "Anistia política",
+    "sourceUrl": "https://www2.camara.leg.br/legin/fed/lei/2002/lei-10559-13-novembro-2002-487268-normaatualizada-pl.html",
+    "updatedAt": "28/11/2026",
+    "articleCount": 22,
+    "sha256": "b5b60ba9190d134ba89800d9d663bc7755a8828e687ed4f215bd89688e2464f1"
+  },
+  {
+    "id": "lei10779",
+    "title": "Lei nº 10.779/2003",
+    "description": "Seguro-defeso do pescador artesanal",
+    "sourceUrl": "https://www2.camara.leg.br/legin/fed/lei/2003/lei-10779-25-novembro-2003-470909-normaatualizada-pl.html",
+    "updatedAt": "28/11/2026",
+    "articleCount": 11,
+    "sha256": "946690bdb9f1d5a3ab010f8d0306fa8edd16b211f12919e406bd63dc237d9d18"
+  },
+  {
+    "id": "lei11520",
+    "title": "Lei nº 11.520/2007",
+    "description": "Pensão especial relacionada à hanseníase",
+    "sourceUrl": "https://www2.camara.leg.br/legin/fed/lei/2007/lei-11520-18-setembro-2007-559759-normaatualizada-pl.html",
+    "updatedAt": "28/11/2026",
+    "articleCount": 8,
+    "sha256": "1f3f64863aeed3d5ab0cab284afa0553352be66873a15c5912dc9249a8b40fca"
+  },
+  {
+    "id": "lei12527",
+    "title": "Lei nº 12.527/2011",
+    "description": "Regula o acesso a informações previsto no inciso XXXIII do art. 5º, no inciso II do §1º do art. 37 e no inciso XX do art. 2º da Constituição Federal; regulamenta o §1º do art. 5º da EC 12/2008; e altera a Lei nº 8.112, de 11 de outubro de 1990, a Lei nº 8.159, de 8 de janeiro de 1991, a Lei nº 8.429, de 2 de junho de 1992, e a Lei nº 8.666, de 21 de junho de 1993.",
+    "sourceUrl": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm",
+    "updatedAt": "28/11/2026",
+    "articleCount": 0
+  },
+  {
+    "id": "lei13146",
+    "title": "Lei nº 13.146/2015",
+    "description": "Institui a Estatuto da Pessoa com Deficiência.",
+    "sourceUrl": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm",
+    "updatedAt": "28/11/2026",
+    "articleCount": 0
+  },
+  {
+    "id": "lei13709",
+    "title": "Lei nº 13.709/2018",
+    "description": "Dispõe sobre a proteção de dados pessoais e altera a Lei nº 8.078, de 11 de setembro de 1990 (Código de Defesa do Consumidor).",
+    "sourceUrl": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+    "updatedAt": "28/11/2026",
+    "articleCount": 0
+  },
+  {
+    "id": "lei13985",
+    "title": "Lei nº 13.985/2020",
+    "description": "Pensão especial relacionada à síndrome congênita do Zika vírus. Consulte também a Lei nº 15.156/2025.",
+    "sourceUrl": "https://www2.camara.leg.br/legin/fed/lei/2020/lei-13985-7-abril-2020-789954-publicacaooriginal-160288-pl.html",
+    "updatedAt": "28/11/2026",
+    "articleCount": 7,
+    "sha256": "6977c93af0377024249f34405c4d6a4a44979b69ca2af50d63f72f9ed6bda491"
+  },
+  {
+    "id": "lei14176",
+    "title": "Lei nº 14.176/2021",
+    "description": "BPC e auxílio-inclusão",
+    "sourceUrl": "https://www2.camara.leg.br/legin/fed/lei/2021/lei-14176-22-junho-2021-791500-publicacaooriginal-163067-pl.html",
+    "updatedAt": "28/11/2026",
+    "articleCount": 14,
+    "sha256": "ef4c87a7379d937093c8945e5e5064ca021b9c174493ab5e6e614736d029944f"
+  },
+  {
+    "id": "lei15156",
+    "title": "Lei nº 15.156/2025",
+    "description": "Indenização e pensão especial relacionadas à síndrome congênita associada ao Zika",
+    "sourceUrl": "https://legis.senado.leg.br/norma/41100893/publicacao/41102975",
+    "updatedAt": "28/11/2026",
+    "articleCount": 7,
+    "sha256": "a442bc9c56824e71b63b614d9be83bbf07a0f7ceb4578417ea751d2df263b175"
+  },
+  {
+    "id": "lei7070",
+    "title": "Lei nº 7.070/1982",
+    "description": "Pensão especial por síndrome da talidomida",
+    "sourceUrl": "https://www2.camara.leg.br/legin/fed/lei/1980-1987/lei-7070-20-dezembro-1982-356744-normaatualizada-pl.html",
+    "updatedAt": "28/11/2026",
+    "articleCount": 7,
+    "sha256": "ee2893942ee954153c6b795a0e845902100d58ae9266749b6d574bb71e2f525c"
+  },
+  {
+    "id": "lei7986",
+    "title": "Lei nº 7.986/1989",
+    "description": "Pensão especial dos seringueiros",
+    "sourceUrl": "https://www2.camara.leg.br/legin/fed/lei/1989/lei-7986-28-dezembro-1989-365582-normaatualizada-pl.html",
+    "updatedAt": "28/11/2026",
+    "articleCount": 9,
+    "sha256": "8decbc76559a40def3d91e7241469c1dd9d8f56a6751eb6e8880118473928c9e"
+  },
+  {
+    "id": "lei8059",
+    "title": "Lei nº 8.059/1990",
+    "description": "Pensão especial de ex-combatentes",
+    "sourceUrl": "https://www2.camara.leg.br/legin/fed/lei/1990/lei-8059-4-julho-1990-366030-publicacaooriginal-1-pl.html",
+    "updatedAt": "28/11/2026",
+    "articleCount": 25,
+    "sha256": "75c6628a9b3db361e6eb53592e36c0d9ed169c25051cfeb82fa09fe537d1a2fd"
+  },
+  {
+    "id": "lei8112",
+    "title": "Lei nº 8.112/1990",
+    "description": "Dispõe sobre o regime jurídico dos servidores públicos da União, das autarquias e das fundações públicas federais.",
+    "sourceUrl": "https://www.planalto.gov.br/ccivil_03/leis/l8112cons.htm",
+    "updatedAt": "28/11/2026",
+    "articleCount": 0
+  },
+  {
+    "id": "lei8212",
+    "title": "Lei 8.212/1991",
+    "description": "Organização e custeio da Seguridade Social",
+    "sourceUrl": "https://www2.camara.leg.br/legin/fed/lei/1991/lei-8212-24-julho-1991-363647-normaatualizada-pl.html",
+    "updatedAt": "Consulta em 27/11/2026",
+    "articleCount": 115,
+    "sha256": "39040df0c62ac037217c5211d9e1681f0855090a3eea722f60a82e4db635b4fa"
+  },
+  {
+    "id": "lei8213",
+    "title": "Lei nº 8.213/1991",
+    "description": "Planos de Benefícios da Previdência Social",
+    "sourceUrl": "https://www2.camara.leg.br/legin/fed/lei/1991/lei-8213-24-julho-1991-363650-normaatualizada-pl.html",
+    "updatedAt": "28/11/2026",
+    "articleCount": 190,
+    "sha256": "86934fe116de4985774e058b9d2ea01dd8d1f6342ca0a0513909b1c903eccca8"
+  },
+  {
+    "id": "lei8742",
+    "title": "Lei nº 8.742/1993",
+    "description": "Lei Orgânica da Assistência Social (LOAS)",
+    "sourceUrl": "https://www2.camara.leg.br/legin/fed/lei/1993/lei-8742-7-dezembro-1993-363163-normaatualizada-pl.html",
+    "updatedAt": "28/11/2026",
+    "articleCount": 71,
+    "sha256": "7554ef03b2772895c593e86de3d5ce214aec589b6638a7cc010d826b92494368"
+  },
+  {
+    "id": "lei9422",
+    "title": "Lei nº 9.422/1996",
+    "description": "Pensão às vítimas da hemodiálise de Caruaru",
+    "sourceUrl": "https://www2.camara.leg.br/legin/fed/lei/1996/lei-9422-24-dezembro-1996-349439-publicacaooriginal-1-pl.html",
+    "updatedAt": "28/11/2026",
+    "articleCount": 7,
+    "sha256": "a417af52e2b19fdd4c0133c037a5ef47c9140ffd9175c7aa534234ab8fdc8dc4"
+  },
+  {
+    "id": "lei9425",
+    "title": "Lei nº 9.425/1996",
+    "description": "Pensão às vítimas do Césio-137",
+    "sourceUrl": "https://www2.camara.leg.br/legin/fed/lei/1996/lei-9425-24-dezembro-1996-372351-publicacaooriginal-1-pl.html",
+    "updatedAt": "28/11/2026",
+    "articleCount": 7,
+    "sha256": "116399a41e46eb08f68ed403fa2a31181ffed2af579920e65d186804463940ec"
+  },
+  {
+    "id": "lei9784",
+    "title": "Lei nº 9.784/1999",
+    "description": "Regula o procedimento administrativo no âmbito da administração pública federal.",
+    "sourceUrl": "https://www.planalto.gov.br/ccivil_03/leis/l9784.htm",
+    "updatedAt": "28/11/2026",
+    "articleCount": 0
+  },
+  {
+    "id": "lei9796",
+    "title": "Lei nº 9.796/1999",
+    "description": "Compensação previdenciária",
+    "sourceUrl": "https://www2.camara.leg.br/legin/fed/lei/1999/lei-9796-5-maio-1999-359952-normaatualizada-pl.html",
+    "updatedAt": "28/11/2026",
+    "articleCount": 13,
+    "sha256": "1578879c30d4683ed03b56eb4cfd358f1c6d5f642b1516266a658a4004da4318"
+  }
+]

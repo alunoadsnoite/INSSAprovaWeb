@@ -3,6 +3,7 @@ service cloud.firestore {
  match /databases/{database}/documents {
   function signedIn(){return request.auth != null && request.auth.token.email_verified == true && request.auth.token.firebase.sign_in_provider == 'google.com';}
   function admin(){return signedIn() && request.auth.token.email == 'valdenor.tavares@gmail.com';}
+  // Licença comercial ativa (pagamento único de R$ 20)
   function paid(){return signedIn() && exists(/databases/$(database)/documents/entitlements/$(request.auth.uid)) && get(/databases/$(database)/documents/entitlements/$(request.auth.uid)).data.active == true && (get(/databases/$(database)/documents/entitlements/$(request.auth.uid)).data.expiresAt == null || get(/databases/$(database)/documents/entitlements/$(request.auth.uid)).data.expiresAt > request.time);}
   function validStore(d){return d.keys().hasOnly(['enabled','amount','days']) && d.enabled is bool && d.amount is int && d.amount == 2000 && d.days is int && d.days == 0;}
   function store(){return get(/databases/$(database)/documents/config/store).data;}
@@ -31,13 +32,24 @@ service cloud.firestore {
    allow delete: if false;
   }
 
-  match /config/questionBank {
+  // ============================================================
+  // BANCO DE QUESTÕES - Manifesto e pacotes (Etapa 3, Fase D)
+  // ============================================================
+
+  // Manifesto versionado do banco de questões.
+  // Leitura: admin ou usuários com licença paga (paid()).
+  // Escrita: apenas admin. Campos validados para integridade.
+  match /config/questionBankManifest {
    allow get: if admin() || paid();
    allow create, update: if admin()
-    && request.resource.data.keys().hasAll(
-      ['version','total','packCount'])
-    && request.resource.data.keys().hasOnly(
-      ['version','total','packCount'])
+    && request.resource.data.keys().hasOnly([
+      'schemaVersion','manifestVersion','version','total','packCount',
+      'generatedAt','minAppVersionCode','packs'
+    ])
+    && request.resource.data.schemaVersion is int
+    && request.resource.data.schemaVersion == 1
+    && request.resource.data.manifestVersion is string
+    && request.resource.data.manifestVersion.matches('^[a-f0-9]{64}$')
     && request.resource.data.version is string
     && request.resource.data.version.matches('^[a-f0-9]{64}$')
     && request.resource.data.total is int
@@ -45,15 +57,47 @@ service cloud.firestore {
     && request.resource.data.total <= 100000
     && request.resource.data.packCount is int
     && request.resource.data.packCount > 0
-    && request.resource.data.packCount <= 100000;
+    && request.resource.data.packCount <= 1000
+    && request.resource.data.packCount <= request.resource.data.total
+    && request.resource.data.generatedAt is timestamp
+    && request.resource.data.minAppVersionCode is int
+    && request.resource.data.minAppVersionCode >= 0
+    && request.resource.data.packs is list
+    && request.resource.data.packs.size() == request.resource.data.packCount;
    allow list, delete: if false;
   }
 
+  // Pacotes imutáveis de questões.
+  // Leitura: admin ou paid(). Escrita: apenas admin.
+  // Campos obrigatórios validados. Campos novos (packId, hash, etc.)
+  // são aceitos para compatibilidade com o formato incremental.
   match /questionPacks/{pack} {
    allow get, list: if admin() || paid();
-   allow create, update: if admin() && request.resource.data.keys().hasOnly(['version','subject','index','count','questionsJSON']) && request.resource.data.version is string && request.resource.data.version.matches('^[a-f0-9]{64}$') && request.resource.data.subject is string && request.resource.data.index is int && request.resource.data.count is int && request.resource.data.count > 0 && request.resource.data.count <= 150 && request.resource.data.questionsJSON is string && request.resource.data.questionsJSON.size() <= 850000;
+   allow create, update: if admin()
+    && request.resource.data.keys().hasOnly([
+      'version','subject','index','count','questionsJSON',
+      'packId','hash','manifestVersion','firstId','lastId','bytes'
+    ])
+    && request.resource.data.version is string
+    && request.resource.data.version.matches('^[a-f0-9]{64}$')
+    && request.resource.data.subject is string
+    && request.resource.data.subject.size() > 0
+    && request.resource.data.index is int
+    && request.resource.data.index >= 0
+    && request.resource.data.count is int
+    && request.resource.data.count > 0
+    && request.resource.data.count <= 150
+    && request.resource.data.questionsJSON is string
+    && request.resource.data.questionsJSON.size() <= 850000;
+    // Campos novos (packId, hash, manifestVersion, firstId, lastId, bytes)
+    // são opcionais para retrocompatibilidade com formato legado.
+    // São validados pelo cliente antes do envio.
    allow delete: if admin();
   }
+
+  // ============================================================
+  // TENTATIVAS DO USUÁRIO - Imutabilidade e isolamento por UID
+  // ============================================================
 
   function validAttempt(d, syncId) {
    return d.keys().hasAll([
@@ -74,7 +118,7 @@ service cloud.firestore {
    && d.selectedIndex <= 9
    && d.correct is bool
    && d.createdAt is int
-   && d.createdAt > 0
+   && d.createdAt >= 0
    && d.createdAt <= 8640000000000000
    && (d.durationMillis == null ||
        (d.durationMillis is int && d.durationMillis >= 0 && d.durationMillis <= 9007199254740991))
@@ -82,18 +126,30 @@ service cloud.firestore {
   }
 
   match /users/{uid}/attempts/{syncId} {
+   // Leitura isolada por UID
    allow get, list: if signedIn() && request.auth.uid == uid;
 
+   // Criação: apenas criar (não sobrescrever) - garante imutabilidade
+   // de tentativas históricas. Um syncId já existente não pode ser recriado
+   // com dados diferentes.
    allow create: if signedIn()
     && request.auth.uid == uid
+    && !exists(/databases/$(database)/documents/users/$(uid)/attempts/$(syncId))
     && validAttempt(request.resource.data, syncId);
 
+   // Update: permitido apenas se os dados são idênticos (idempotência).
+   // Isso permite que o Firebase conclua um set() com os mesmos dados sem
+   // considerar falha, mas impede sobrescrita de tentativas históricas.
    allow update: if signedIn()
     && request.auth.uid == uid
     && request.resource.data == resource.data;
 
    allow delete: if false;
   }
+
+  // ============================================================
+  // Bloqueio padrão para qualquer documento não listado acima
+  // ============================================================
 
   match /{document=**}{allow read, write: if false;}
  }

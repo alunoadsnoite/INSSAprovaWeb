@@ -154,3 +154,128 @@ test('Sync: legacy Android identifiers are accepted', async()=>{
  ));
 });
 
+// --- Testes de regras do manifesto e pacotes (Etapa 3, Fase D) ---
+
+const manifest = {
+ schemaVersion: 1,
+ manifestVersion: 'b'.repeat(64),
+ version: 'c'.repeat(64),
+ total: 100,
+ packCount: 2,
+ generatedAt: Timestamp.fromMillis(Date.now()),
+ minAppVersionCode: 0,
+ packs: [
+  {id:'p1',hash:'d'.repeat(64),count:50,index:0,firstId:1,lastId:50,bytes:1000},
+  {id:'p2',hash:'e'.repeat(64),count:50,index:1,firstId:51,lastId:100,bytes:1000},
+ ],
+};
+
+const newPack = {
+ version: version,
+ subject: 'Direito Previdenciário',
+ index: 0,
+ count: 1,
+ questionsJSON: '[{"id":1}]',
+ packId: 'p1',
+ hash: 'd'.repeat(64),
+ manifestVersion: version,
+ firstId: 1,
+ lastId: 1,
+ bytes: 100,
+};
+
+test('Manifest: unpaid user cannot read',async()=>{
+ const db=buyer();
+ await assertFails(getDoc(doc(db,'config','questionBankManifest')));
+});
+
+test('Manifest: paid user can read',async()=>{
+ await setDoc(doc(buyer(),'orders','buyer'),order());
+ const db=owner();
+ const batch=writeBatch(db);
+ batch.update(doc(db,'orders','buyer'),{status:'approved',reviewedAt:serverTimestamp()});
+ batch.set(doc(db,'entitlements','buyer'),{active:true,expiresAt:null,paymentId:'buyer',grantedAt:serverTimestamp()});
+ await assertSucceeds(batch.commit());
+ await assertSucceeds(getDoc(doc(buyer(),'config','questionBankManifest')));
+});
+
+test('Manifest: admin can create valid manifest',async()=>{
+ await assertSucceeds(setDoc(doc(owner(),'config','questionBankManifest'),manifest));
+});
+
+test('Manifest: non-admin cannot create manifest',async()=>{
+ await assertFails(setDoc(doc(buyer(),'config','questionBankManifest'),manifest));
+});
+
+test('Manifest: invalid schemaVersion is rejected',async()=>{
+ await assertFails(setDoc(doc(owner(),'config','questionBankManifest'),{...manifest,schemaVersion:2}));
+});
+
+test('Manifest: invalid manifestVersion is rejected',async()=>{
+ await assertFails(setDoc(doc(owner(),'config','questionBankManifest'),{...manifest,manifestVersion:'invalid'}));
+});
+
+test('Manifest: packCount mismatch with packs array is rejected',async()=>{
+ await assertFails(setDoc(doc(owner(),'config','questionBankManifest'),{...manifest,packCount:5}));
+});
+
+test('Pack: unpaid user cannot read',async()=>{
+ const db=buyer();
+ await assertFails(getDoc(doc(db,'questionPacks','any-pack')));
+});
+
+test('Pack: paid user can read',async()=>{
+ await setDoc(doc(buyer(),'orders','buyer'),order());
+ const db=owner();
+ const batch=writeBatch(db);
+ batch.update(doc(db,'orders','buyer'),{status:'approved',reviewedAt:serverTimestamp()});
+ batch.set(doc(db,'entitlements','buyer'),{active:true,expiresAt:null,paymentId:'buyer',grantedAt:serverTimestamp()});
+ await assertSucceeds(batch.commit());
+ await assertSucceeds(getDoc(doc(buyer(),'questionPacks','any-pack')));
+});
+
+test('Pack: admin can create valid pack with new fields',async()=>{
+ await assertSucceeds(setDoc(doc(owner(),'questionPacks','test-pack'),newPack));
+});
+
+test('Pack: non-admin cannot create pack',async()=>{
+ await assertFails(setDoc(doc(buyer(),'questionPacks','test-pack'),newPack));
+});
+
+test('Pack: invalid count is rejected',async()=>{
+ await assertFails(setDoc(doc(owner(),'questionPacks','test-pack'),{...newPack,count:0}));
+});
+
+test('Pack: invalid version is rejected',async()=>{
+ await assertFails(setDoc(doc(owner(),'questionPacks','test-pack'),{...newPack,version:'invalid'}));
+});
+
+test('Pack: questionsJSON too large is rejected',async()=>{
+ const bigPack = {...newPack, questionsJSON: 'x'.repeat(850001)};
+ await assertFails(setDoc(doc(owner(),'questionPacks','test-pack'),bigPack));
+});
+
+test('Pack: packCount > total is rejected in manifest',async()=>{
+ await assertFails(setDoc(doc(owner(),'config','questionBankManifest'),{...manifest,packCount:200,total:100}));
+});
+
+// Tentativas: imutabilidade (update proibido)
+test('Sync: update of existing attempt is rejected (immutability)',async()=>{
+ const db=buyer();
+ await assertSucceeds(setDoc(attemptRef(db),attempt));
+ await assertFails(updateDoc(attemptRef(db),{correct:false}));
+});
+
+// Tentativas: isolamento por UID - outro usuário não pode ler
+test('Sync: another user cannot read attempts',async()=>{
+ const db=buyer();
+ await assertSucceeds(setDoc(attemptRef(db),attempt));
+ const stranger=env.authenticatedContext('stranger',claims('outro@gmail.com')).firestore();
+ await assertFails(getDoc(doc(stranger,'users','buyer','attempts',syncId)));
+});
+
+test('Sync: another user cannot create attempts for other UID',async()=>{
+ const stranger=env.authenticatedContext('stranger',claims('outro@gmail.com')).firestore();
+ await assertFails(setDoc(doc(stranger,'users','buyer','attempts',syncId),attempt));
+});
+

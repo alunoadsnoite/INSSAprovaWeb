@@ -6,6 +6,13 @@ import {makePacks,validateBank} from './bank-packs.mjs';
 import type {Billing,Question} from './types';
 import catalog from '@/data/catalog.json';
 import demo from '@/data/demo.json';
+import quarantinedQuestionIds from '@/data/quarantined-question-ids.json';
+const quarantine = new Set(quarantinedQuestionIds);
+export async function cachedStudyQuestions(uid: string): Promise<Question[]> {
+  if (memoryBank?.uid === uid) return memoryBank.rows;
+  const rows = await cacheRead(uid + ':' + catalog.bankVersion);
+  return rows?.length === catalog.total ? rows : [];
+}
 const OWNER='valdenor.tavares@gmail.com';
 const DEFAULT:Billing={enabled:false,amount:2000,days:0,pixKey:'',recipient:'Valdenor Tavares',city:'RECIFE',googleClientId:'',firebaseReady:false};
 const adminUser=(u:User|null)=>Boolean(u?.emailVerified&&u.email?.toLowerCase()===OWNER&&u.providerData.some(p=>p.providerId==='google.com'));
@@ -36,7 +43,7 @@ export async function importQuestionBank(
   questions:number;
   phase:string;
  })=>void
-){const ctx=await getFirebase();if(!ctx)throw new Error('Configure o projeto Firebase antes de importar.');needAdmin(ctx);if(file.size>30000000)throw new Error('O arquivo deve ter até 30 MB.');const rows=validateBank(JSON.parse(await file.text()));const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(rows))))).map(b=>b.toString(16).padStart(2,'0')).join('');if(hash!==(catalog as any).bankVersion)throw new Error('Selecione o arquivo seed/questions.json que acompanha esta versão do site.');const packs=makePacks(rows,hash);
+){const ctx=await getFirebase();if(!ctx)throw new Error('Configure o projeto Firebase antes de importar.');needAdmin(ctx);if(file.size>30000000)throw new Error('O arquivo deve ter até 30 MB.');const rows=validateBank(JSON.parse(await file.text()));if(rows.some((row: Question & {canonicalId?: number}) => quarantine.has(row.id) || (row.canonicalId != null && quarantine.has(row.canonicalId))))throw new Error('O arquivo contém questões em quarentena editorial. A importação foi bloqueada.');const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(rows))))).map(b=>b.toString(16).padStart(2,'0')).join('');if(hash!==(catalog as any).bankVersion)throw new Error('Selecione o arquivo seed/questions.json que acompanha esta versão do site.');const packs=makePacks(rows,hash);
 let imported=0;
 onProgress?.({
  sent:0,total:packs.length,questions:0,
@@ -77,7 +84,7 @@ export async function api(path:string,body?:any):Promise<any>{
   if(route==='me')return ctx?await current(ctx):{user:null,admin:false,access:false,expiresAt:null,pending:null,billing:DEFAULT};
   if(route==='questions'){
    const args=new URLSearchParams(path.split('?')[1]||'');const me=ctx?await current(ctx):null;const useDemo=args.get('demo')==='1'||!me?.access;let rows:Question[]=useDemo?demo:await paidBank(ctx!);
-   const subject=args.get('subject'),topic=args.get('topic'),level=args.get('level'),text=args.get('q')?.toLocaleLowerCase('pt-BR');rows=rows.filter(q=>(!subject||q.subject===subject)&&(!topic||q.topic===topic)&&(!level||q.difficulty===level)&&(!text||(q.prompt+' '+q.topic).toLocaleLowerCase('pt-BR').includes(text)));const ids=args.get('ids');if(ids!==null){const allowed=new Set(ids.split(',').slice(0,500).map(Number));rows=rows.filter(q=>allowed.has(q.id));}const total=rows.length;const count=Math.max(1,Math.min(100,Number(args.get('limit'))||20));if(args.get('shuffle')==='1'){rows=[...rows];for(let i=rows.length-1;i>0;i--){const random=new Uint32Array(1);crypto.getRandomValues(random);const j=random[0]%(i+1);[rows[i],rows[j]]=[rows[j],rows[i]];}}const offset=Math.max(0,Number(args.get('offset'))||0);return {questions:rows.slice(offset,offset+count),total,demo:useDemo};
+   const subject=args.get('subject'),topic=args.get('topic'),level=args.get('level'),text=args.get('q')?.toLocaleLowerCase('pt-BR');rows=rows.filter(q=>(!subject||q.subject===subject)&&(!topic||q.topic===topic)&&(!level||q.difficulty===level)&&(!text||(q.prompt+' '+q.topic).toLocaleLowerCase('pt-BR').includes(text)));if(args.get('format')==='cebraspe')rows=rows.filter(q=>q.options.length===2&&q.options[0]==='Certo'&&q.options[1]==='Errado');const ids=args.get('ids');if(ids!==null){const allowed=new Set(ids.split(',').slice(0,500).map(Number));rows=rows.filter(q=>allowed.has(q.id));}const total=rows.length;const count=Math.max(1,Math.min(120,Number(args.get('limit'))||20));if(args.get('shuffle')==='1'){rows=[...rows];for(let i=rows.length-1;i>0;i--){const random=new Uint32Array(1);crypto.getRandomValues(random);const j=random[0]%(i+1);[rows[i],rows[j]]=[rows[j],rows[i]];}}const offset=Math.max(0,Number(args.get('offset'))||0);return {questions:rows.slice(offset,offset+count),total,demo:useDemo};
   }
   if(!ctx)throw new Error('O projeto Firebase ainda não foi conectado. A demonstração continua disponível.');
   if(route==='auth/google'){
