@@ -54,7 +54,8 @@ export async function synchronizeProgress(
     verifyAccount();
 
     const remote = snapshot.docs.map(d => {
-      const row = d.data() as SyncedAttempt;
+      const data = d.data();
+      const row = {...data, createdAt: data.createdAt ?? 0} as SyncedAttempt;
 
       if (
         row.syncId !== d.id ||
@@ -89,7 +90,7 @@ export async function synchronizeProgress(
 
       if (
         existing &&
-        fields.some(key => row[key] !== existing[key])
+        fields.some(key => row[key] !== existing[key] && !(key === "createdAt" && existing.createdAt === 0))
       ) {
         throw new Error('Conflito no histórico.');
       }

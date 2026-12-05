@@ -65,3 +65,14 @@ test('Cursor persistido por data e ID avança com timestamps iguais', async () =
   assert.deepEqual(first.docs.map(row => row.id), [id(3), id(4)]);
   assert.deepEqual(resumed.docs.map(row => row.id), [id(5), id(6)]);
 });
+
+test('Varredura por ID retoma o legado e redescobre uma chegada anterior ao cursor', async () => {
+  const cursor = id(4);
+  const next = await getDocsFromServer(query(attempts, orderBy(documentId()), startAfter(cursor), limit(2)));
+  assert.deepEqual(next.docs.map(row => row.id), [id(5), id(6)]);
+  await setDoc(doc(attempts, id(0)), attempt(0, 1));
+  const restarted = await getDocsFromServer(query(attempts, orderBy(documentId()), limit(3)));
+  assert.deepEqual(restarted.docs.map(row => row.id), [id(0), id(1), id(2)]);
+  assert.equal(restarted.docs[1].get('createdAt'), undefined);
+  assert.equal(restarted.docs[2].get('createdAt'), null);
+});

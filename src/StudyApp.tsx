@@ -28,6 +28,28 @@ const motivationOffset = {
  home:0, before:7, after:14, goal:21
 } as const;
 
+type ExamDraft = {
+  ids: number[];
+  position: number;
+  selected: number | null;
+  answers: Record<number, number>;
+  deadline: number;
+  penalty: boolean;
+};
+
+function readExamDraft(key: string): ExamDraft | null {
+  try {
+    const value = JSON.parse(sessionStorage.getItem(key) ?? 'null') as ExamDraft | null;
+    if (!value || !Array.isArray(value.ids) || value.ids.length < 1 || value.ids.length > 120 ||
+        !value.ids.every(id => Number.isSafeInteger(id) && id > 0) ||
+        new Set(value.ids).size !== value.ids.length || !Number.isSafeInteger(value.deadline) ||
+        !Number.isInteger(value.position) || value.position < 0 || value.position >= value.ids.length ||
+        !value.answers || typeof value.answers !== 'object' ||
+        typeof value.penalty !== 'boolean') return null;
+    return value;
+  } catch { return null; }
+}
+
 type Place = keyof typeof motivationOffset;
 type Category = keyof typeof encouragement;
 
@@ -135,6 +157,9 @@ export default function StudyApp(){
  }|null>(null);
  const [bankError,setBankError]=useState('');
  const [examSize,setExamSize]=useState(20);
+ const [examDeadline,setExamDeadline]=useState(0);
+ const [examOwner,setExamOwner]=useState('');
+ const [examDraft,setExamDraft]=useState<ExamDraft|null>(null);
  const [examMinutes,setExamMinutes]=useState(30);
  const [examPenalty,setExamPenalty]=useState(true);
  const [cebraspePenalty,setCebraspePenalty]=useState(false);
@@ -242,12 +267,42 @@ useEffect(()=>{
   return()=>{clearTimeout(timer);};
 },[me?.user?.id,me?.admin,ready,syncQuestionBank]);
  const storageKey='inssaprovaweb-v1-'+(me?.user?.id||'visitante');
+ const examKey = storageKey + '-exam-draft';
+ useEffect(() => {
+   setExamDraft(readExamDraft(examKey));
+ }, [examKey]);
+ useEffect(() => {
+   if (!session || mode !== 'exam' || summary || examOwner !== examKey) return;
+   const draft: ExamDraft = {
+     ids: session.map(q => q.id), position, selected, answers: examAnswers,
+     deadline: examDeadline, penalty: cebraspePenalty,
+   };
+   try { sessionStorage.setItem(examKey, JSON.stringify(draft)); }
+   catch { setStorageWarning(true); }
+   setExamDraft(draft);
+ }, [session, mode, summary, examOwner, examKey, position, selected, examAnswers, examDeadline, cebraspePenalty]);
+ useEffect(() => {
+   if (examOwner && examOwner !== examKey) {
+     setSession(null);
+     setSummary(null);
+     setExamOwner('');
+   }
+ }, [examOwner, examKey]);
+
  const showMotivation=ready&&loadedKey===storageKey&&selectedCategories(state).length>0;
  useEffect(()=>{setReady(false);try{const raw=localStorage.getItem(storageKey);const loaded=raw?JSON.parse(raw):empty();if(!Array.isArray(loaded.attempts)||!Array.isArray(loaded.favorites))throw new Error();setState({...empty(),...loaded});setGoalInput(String(loaded.goal||30));}catch{setState(empty());setStorageWarning(true)}setLoadedKey(storageKey);setReady(true);},[storageKey]);
  useEffect(()=>{if(ready&&loadedKey===storageKey){try{localStorage.setItem(storageKey,JSON.stringify(state));}catch{setStorageWarning(true)}}},[state,ready,storageKey,loadedKey]);
  useEffect(()=>{if(!toast)return;const t=setTimeout(()=>setToast(''),6000);return()=>clearTimeout(t)},[toast]);
- useEffect(()=>{if(!session||mode!=='exam'||summary)return;const t=setInterval(()=>setSeconds(v=>Math.max(0,v-1)),1000);return()=>clearInterval(t)},[session,mode,summary]);
- useEffect(()=>{if(session&&mode==='exam'&&seconds===0&&!summary)finishExam();},[seconds]);
+ useEffect(() => {
+   if (!session || mode !== 'exam' || summary || examOwner !== examKey) return;
+   const tick = () => setSeconds(Math.max(0, Math.ceil((examDeadline - Date.now()) / 1000)));
+   tick();
+   const timer = setInterval(tick, 1000);
+   return () => clearInterval(timer);
+ }, [session, mode, summary, examDeadline, examOwner, examKey]);
+ useEffect(() => {
+   if (session && mode === 'exam' && !summary && examOwner === examKey && seconds === 0) finishExam();
+ }, [seconds, session]);
  useEffect(()=>{if(tab!=='practice')return;let alive=true;const t=setTimeout(()=>api('questions?'+new URLSearchParams({subject,topic,level,q:search,limit:'1'})).then(d=>{if(alive)setPoolCount(d.total)}).catch(()=>{if(alive)setPoolCount(null)}),250);return()=>{alive=false;clearTimeout(t)}},[tab,subject,topic,level,search,me?.access]);
  const today=day();const todayAttempts=state.attempts.filter(a=>day(new Date(a.date))===today);const done=new Set(todayAttempts.map(a=>a.question.id)).size;
  const daysLeft=Math.max(0,Math.ceil((finiteDate(state.examDate).getTime()-finiteDate(today).getTime())/86400000));const elapsed=Math.max(0,Math.floor((finiteDate(today).getTime()-finiteDate(state.startDate).getTime())/86400000));const goal=state.progressive?(daysLeft===0?state.goal:daysLeft<=60?60:elapsed<30?30:50):state.goal;
@@ -258,7 +313,45 @@ useEffect(()=>{
  function favorite(id:number){setState(s=>({...s,favorites:s.favorites.includes(id)?s.favorites.filter(i=>i!==id):[...s.favorites,id]}))}
  function openSession(questions: Question[], exam: boolean, minutes=30, penalty=false) {
    setCebraspePenalty(penalty);
+   setExamOwner(exam ? examKey : '');
+   setExamDeadline(exam ? Date.now() + minutes * 60000 : 0);
    finalizedRef.current=false;setSession(questions);setPosition(0);setSelected(null);setRevealed(false);setSummary(null);setConfidence('Dúvida');setMode(exam?'exam':'practice');setSeconds(minutes*60);setExamAnswers({});setSessionAttempts([]);setMobile(false);window.scrollTo({top:0,behavior:'smooth'});
+ }
+ function clearExamDraft() {
+   try { sessionStorage.removeItem(examKey); }
+   catch { setStorageWarning(true); }
+   setExamDraft(null);
+ }
+ async function resumeExam() {
+   const draft = readExamDraft(examKey);
+   if (!draft) return;
+   const owner = accountKeyRef.current;
+   setBusy(true);
+   try {
+     const params = new URLSearchParams({ids: draft.ids.join(','), limit: String(draft.ids.length)});
+     const result = await api('questions?' + params);
+     if (owner !== accountKeyRef.current) return;
+     const questions = new Map<number, Question>(result.questions.map((q: Question) => [q.id, q]));
+     const ordered = draft.ids.map(id => questions.get(id));
+     if (!ordered.every((q): q is Question => q !== undefined)) {
+       notify('Algumas questões do simulado estão indisponíveis neste catálogo.');
+       return;
+     }
+     const answers = Object.fromEntries(ordered.flatMap(q => {
+       const option = draft.answers[q.id];
+       return Number.isInteger(option) && option >= 0 && option < q.options.length ? [[q.id, option]] : [];
+     }));
+     const selectedOption = draft.selected;
+     const validOption = selectedOption !== null && Number.isInteger(selectedOption) &&
+       selectedOption >= 0 && selectedOption < ordered[draft.position].options.length;
+     openSession(ordered, true, 30, draft.penalty);
+     setExamDeadline(draft.deadline);
+     setSeconds(Math.max(0, Math.ceil((draft.deadline - Date.now()) / 1000)));
+     setExamAnswers(answers);
+     setPosition(draft.position);
+     setSelected(validOption ? selectedOption : null);
+   } catch (error) { notify((error as Error).message); }
+   finally { setBusy(false); }
  }
  async function startDailyQuestion(){
    const owner = accountKeyRef.current;
@@ -283,6 +376,10 @@ useEffect(()=>{
    finally { setBusy(false); }
  }
  async function startSession(override?:string,exam=false,reviewQuestions?:Question[],count=size,cebraspe=false){
+  if (exam && readExamDraft(examKey)) {
+    notify('Há um simulado salvo. Retome-o ou descarte-o em Praticar questões.');
+    return;
+  }
   setBusy(true);try{let questions:Question[];
    if(reviewQuestions){
 const ids=reviewQuestions.slice(0,size).map(q=>q.id);
@@ -313,7 +410,7 @@ questions=data.questions.filter((q:Question)=>ids.includes(q.id));
      setSelected(examAnswers[session[position + 1].id] ?? null);
    } else setSelected(null);
  }
- function finishExam(){if(!session||finalizedRef.current)return;finalizedRef.current=true;setModal(null);const answers={...examAnswers};if(question&&selected!==null)answers[question.id]=selected;const rows:Attempt[]=session.filter(q=>answers[q.id]!==undefined).map(q=>({id:crypto.randomUUID(),question:q,selected:answers[q.id],correct:answers[q.id]===q.correctIndex,confidence:'Não informada',date:new Date().toISOString()}));setState(s=>({...s,attempts:[...s.attempts,...rows]}));const correct = rows.filter(a=>a.correct).length;
+ function finishExam(){if(!session||finalizedRef.current)return;finalizedRef.current=true;setModal(null);clearExamDraft();const answers={...examAnswers};if(question&&selected!==null)answers[question.id]=selected;const rows:Attempt[]=session.filter(q=>answers[q.id]!==undefined).map(q=>({id:crypto.randomUUID(),question:q,selected:answers[q.id],correct:answers[q.id]===q.correctIndex,confidence:'Não informada',date:new Date().toISOString()}));setState(s=>({...s,attempts:[...s.attempts,...rows]}));const correct = rows.filter(a=>a.correct).length;
   const wrong = rows.length - correct;
   setSummary({correct,total:session.length,exam:true,answers:rows,blank:session.length-rows.length,net:cebraspePenalty?correct-wrong:undefined});}
  async function install(){if(installEvent){await installEvent.prompt();const choice=await installEvent.userChoice;if(choice.outcome==='accepted')setInstallEvent(null);}else setModal('install');}
@@ -370,6 +467,12 @@ setState(s=>accountKeyRef.current!==key?s:({...s,attempts:mergeAttempts(s.attemp
   <section className="card practice-filters"><div className="search-field"><Search size={20}/><input aria-label="Buscar questões" placeholder="Buscar uma palavra ou assunto…" value={search} onChange={e=>setSearch(e.target.value)}/></div><div className="filter-grid"><label>Disciplina<div className="select-wrap"><select value={subject} onChange={e=>{setSubject(e.target.value);setTopic('')}}><option value="">Todas as disciplinas</option>{SUBJECTS.map(s=><option key={s}>{s}</option>)}</select><ChevronDown size={16}/></div></label><label>Assunto<div className="select-wrap"><select value={topic} onChange={e=>setTopic(e.target.value)}><option value="">Todos os assuntos</option>{selectedCatalog?.topics.map(t=><option key={t}>{t}</option>)}</select><ChevronDown size={16}/></div></label></div><div className="filter-bottom"><div><label>Dificuldade</label><div className="segmented">{['Todas','Fácil','Médio','Difícil'].map(l=><button key={l} className={level===(l==='Todas'?'':l)?'active':''} onClick={()=>setLevel(l==='Todas'?'':l)}>{l}</button>)}</div></div><div><label>Questões por sessão</label><div className="segmented">{[5,10,20].map(n=><button key={n} className={size===n?'active':''} onClick={()=>setSize(n)}>{n}</button>)}</div></div></div><label className="checkbox"><input type="checkbox" checked={favoritesOnly} onChange={e=>setFavoritesOnly(e.target.checked)}/><Bookmark size={16}/>Somente favoritas salvas neste aparelho</label><div className="filter-launch"><span>{poolCount===null?'Carregando disponibilidade…':`${poolCount.toLocaleString('pt-BR')} questões disponíveis com estes filtros`}</span><button className="button primary" disabled={busy||poolCount===0} onClick={()=>startSession()}>{busy?<LoaderCircle className="spin" size={18}/>:<Play size={17}/>}Iniciar prática</button><button className="button secondary" disabled={busy||poolCount===0} onClick={()=>startSession(undefined,false,undefined,1)}>Sortear uma questão</button></div></section>
   <section className="card practice-filters">
    <h2>Simulado Cebraspe</h2>
+   {examDraft && <div className="filter-launch">
+    <button className="button primary" disabled={busy || !ready} onClick={resumeExam}>Retomar simulado</button>
+    <button className="button secondary" disabled={busy} onClick={()=>{
+     if (window.confirm('Descartar as respostas do simulado salvo?')) clearExamDraft();
+    }}>Descartar simulado salvo</button>
+   </div>}
    <div className="filter-grid">
     <label>Quantidade<select value={examSize} onChange={e=>setExamSize(Number(e.target.value))}>{[10,20,40,60,120].map(n=><option key={n}>{n}</option>)}</select></label>
     <label>Tempo em minutos<select value={examMinutes} onChange={e=>setExamMinutes(Number(e.target.value))}>{[15,30,60,120,210].map(n=><option key={n}>{n}</option>)}</select></label>
@@ -509,7 +612,9 @@ const result=await importQuestionBank(
  <input className="hidden" ref={fileRef} type="file" accept="application/json,.json" onChange={e=>importBackup(e.target.files?.[0])}/>
  {toast&&<div className="toast" role="status"><Info size={18}/>{toast}<button aria-label="Fechar aviso" onClick={()=>setToast('')}><X size={17}/></button></div>}
  {(modal||approval)&&<div className="modal-backdrop" onClick={()=>{setModal(null);setApproval(null)}}><section className="modal card" role="dialog" aria-modal="true" aria-labelledby="modal-title" onClick={e=>e.stopPropagation()}><button className="modal-close icon-button" aria-label="Fechar" onClick={()=>{setModal(null);setApproval(null)}}><X size={22}/></button>
- {approval?<><span className="stat-icon amber"><Shield size={24}/></span><h2 id="modal-title">Confirmar pagamento recebido</h2><p>Confira no seu banco o Pix de <strong>{money(approval.amount)}</strong> enviado por <strong>{approval.name}</strong>.</p><p>{approval.reference?`Dados do pagador: ${approval.reference}`:'Pagamento ainda não informado.'}</p><Banner>A aprovação libera {approval.days===0?'acesso sem prazo':`${approval.days} dias de acesso`} à conta {approval.email}.</Banner><button className="button primary full" disabled={busy} onClick={async()=>{setBusy(true);try{await api('admin/review',{id:approval.id,action:'approve'});setApproval(null);await loadAdmin();notify('Pagamento aprovado e acesso liberado.');}catch(e){notify((e as Error).message)}finally{setBusy(false)}}}>Recebi o Pix. Liberar acesso.</button></>:modal==='install'?<><span className="stat-icon teal"><Download size={26}/></span><h2 id="modal-title">Leve seus estudos com você.</h2><p>Instale o InssAprovaWeb na tela inicial.</p><div className="install-step"><strong>No iPhone ou iPad</strong><p>Abra no Safari, toque em Compartilhar e escolha “Adicionar à Tela de Início”.</p></div><div className="install-step"><strong>No Android</strong><p>Abra o menu do Chrome e selecione “Instalar aplicativo” ou “Adicionar à tela inicial”.</p></div><p className="help-text">É necessário estar conectado para carregar novas questões e validar o acesso. O histórico já salvo permanece no aparelho.</p></>:modal==='login'?<><span className="stat-icon blue"><Globe size={26}/></span><h2 id="modal-title">Sua conta, sua preparação.</h2><p>Use a conta Google que você deseja vincular ao pagamento e ao acesso.</p>{me?.billing.firebaseReady?<button className="button primary full" disabled={busy} onClick={async()=>{setBusy(true);try{await api('auth/google',{});await loadMe();setModal(null);notify('Conta Google conectada.');}catch(e){notify((e as Error).message)}finally{setBusy(false)}}}>Entrar com Google</button>:<Banner>O projeto Firebase ainda não foi conectado. Você pode conhecer a demonstração enquanto a configuração é concluída.</Banner>}<button className="text-button" onClick={()=>{setModal(null);navigate('practice')}}>Continuar na demonstração gratuita</button></>:modal==='payment'&&payment?<><span className="stat-icon teal"><CreditCard size={25}/></span><h2 id="modal-title">Seu acesso está quase pronto.</h2><p>Transfira <strong>{money(payment.amount)}</strong> por Pix para <strong>{payment.recipient}</strong>. Confira o nome no aplicativo do seu banco.</p><label>Chave Pix<div className="copy-field"><input readOnly value={payment.pixKey}/><button aria-label="Copiar chave Pix" onClick={()=>copy(payment.pixKey)}><Copy size={18}/></button></div></label><button className="button secondary full" onClick={()=>copy(payment.code)}><Copy size={17}/>Copiar Pix Copia e Cola</button><label>Nome do titular da conta pagadora<input value={paymentReference} placeholder="Nome completo de quem realizou o Pix" onChange={e=>setPaymentReference(e.target.value)}/></label><button className="button primary full" disabled={busy||paymentReference.trim().length<3} onClick={async()=>{setBusy(true);try{await api('payment/submit',{id:payment.id,reference:paymentReference});setModal(null);await loadMe();notify('Pagamento informado. Aguarde a conferência do administrador.');}catch(e){notify((e as Error).message)}finally{setBusy(false)}}}>Já realizei o pagamento</button><p className="help-text">Informar a transferência não libera o acesso. A liberação acontece após o administrador confirmar o recebimento.</p></>:modal==='deliver'?<><h2 id="modal-title">Entregar simulado?</h2><p>Suas respostas serão registradas e os comentários ficarão disponíveis.</p><button className="button primary full" onClick={()=>{finishExam();setModal(null)}}>Entregar e ver resultado</button></>:modal==='exit'?<><h2 id="modal-title">Sair deste simulado?</h2><p>As respostas ainda não entregues serão descartadas. Seu histórico anterior permanece salvo.</p><button className="button primary full" onClick={()=>{setSession(null);setSummary(null);if(exitTab)setTab(exitTab);setExitTab(null);setModal(null)}}>Sair do simulado</button><button className="button secondary full" onClick={()=>setModal(null)}>Continuar respondendo</button></>:<><span className="stat-icon teal"><Info size={25}/></span><h2 id="modal-title">Feito para estudar com propósito.</h2><p>InssAprovaWeb é um projeto independente de Valdenor Tavares, sem vínculo com o INSS ou com o Governo Federal.</p><p>O banco foi aproveitado do APK 3.0.0 e recebeu o lote de 300 questões autorais. Créditos e fontes são exibidos nas correções. Consulte a legislação oficial atualizada.</p><p>O histórico de respostas e os favoritos ficam no seu navegador. Ao utilizar a sincronização manual, os registros das respostas são armazenados no Firebase Firestore, vinculados à sua conta Google. O histórico sincronizado pode ser compartilhado entre o INSSAprova Android e o InssAprovaWeb. Favoritos e metas permanecem locais nesta versão. O login é gerenciado pelo Firebase Authentication. Pedidos Pix e autorizações ficam no Firestore para controlar o acesso.</p><p>Para apagar o histórico local, remova os dados deste site no navegador; exporte um backup antes. Essa operação não exclui os registros sincronizados na nuvem. Para solicitar a exclusão dos dados sincronizados ou tratar questões sobre sua conta, procure o administrador.</p><button className="button secondary full" onClick={exportBackup}><FileDown size={17}/>Exportar meus dados de estudo</button></>}
+ {approval?<><span className="stat-icon amber"><Shield size={24}/></span><h2 id="modal-title">Confirmar pagamento recebido</h2><p>Confira no seu banco o Pix de <strong>{money(approval.amount)}</strong> enviado por <strong>{approval.name}</strong>.</p><p>{approval.reference?`Dados do pagador: ${approval.reference}`:'Pagamento ainda não informado.'}</p><Banner>A aprovação libera {approval.days===0?'acesso sem prazo':`${approval.days} dias de acesso`} à conta {approval.email}.</Banner><button className="button primary full" disabled={busy} onClick={async()=>{setBusy(true);try{await api('admin/review',{id:approval.id,action:'approve'});setApproval(null);await loadAdmin();notify('Pagamento aprovado e acesso liberado.');}catch(e){notify((e as Error).message)}finally{setBusy(false)}}}>Recebi o Pix. Liberar acesso.</button></>:modal==='install'?<><span className="stat-icon teal"><Download size={26}/></span><h2 id="modal-title">Leve seus estudos com você.</h2><p>Instale o InssAprovaWeb na tela inicial.</p><div className="install-step"><strong>No iPhone ou iPad</strong><p>Abra no Safari, toque em Compartilhar e escolha “Adicionar à Tela de Início”.</p></div><div className="install-step"><strong>No Android</strong><p>Abra o menu do Chrome e selecione “Instalar aplicativo” ou “Adicionar à tela inicial”.</p></div><p className="help-text">É necessário estar conectado para carregar novas questões e validar o acesso. O histórico já salvo permanece no aparelho.</p></>:modal==='login'?<><span className="stat-icon blue"><Globe size={26}/></span><h2 id="modal-title">Sua conta, sua preparação.</h2><p>Use a conta Google que você deseja vincular ao pagamento e ao acesso.</p>{me?.billing.firebaseReady?<button className="button primary full" disabled={busy} onClick={async()=>{setBusy(true);try{await api('auth/google',{});await loadMe();setModal(null);notify('Conta Google conectada.');}catch(e){notify((e as Error).message)}finally{setBusy(false)}}}>Entrar com Google</button>:<Banner>O projeto Firebase ainda não foi conectado. Você pode conhecer a demonstração enquanto a configuração é concluída.</Banner>}<button className="text-button" onClick={()=>{setModal(null);navigate('practice')}}>Continuar na demonstração gratuita</button></>:modal==='payment'&&payment?<><span className="stat-icon teal"><CreditCard size={25}/></span><h2 id="modal-title">Seu acesso está quase pronto.</h2><p>Transfira <strong>{money(payment.amount)}</strong> por Pix para <strong>{payment.recipient}</strong>. Confira o nome no aplicativo do seu banco.</p><label>Chave Pix<div className="copy-field"><input readOnly value={payment.pixKey}/><button aria-label="Copiar chave Pix" onClick={()=>copy(payment.pixKey)}><Copy size={18}/></button></div></label><button className="button secondary full" onClick={()=>copy(payment.code)}><Copy size={17}/>Copiar Pix Copia e Cola</button><label>Nome do titular da conta pagadora<input value={paymentReference} placeholder="Nome completo de quem realizou o Pix" onChange={e=>setPaymentReference(e.target.value)}/></label><button className="button primary full" disabled={busy||paymentReference.trim().length<3} onClick={async()=>{setBusy(true);try{await api('payment/submit',{id:payment.id,reference:paymentReference});setModal(null);await loadMe();notify('Pagamento informado. Aguarde a conferência do administrador.');}catch(e){notify((e as Error).message)}finally{setBusy(false)}}}>Já realizei o pagamento</button><p className="help-text">Informar a transferência não libera o acesso. A liberação acontece após o administrador confirmar o recebimento.</p></>:modal==='deliver'?<><h2 id="modal-title">Entregar simulado?</h2><p>Suas respostas serão registradas e os comentários ficarão disponíveis.</p><button className="button primary full" onClick={()=>{finishExam();setModal(null)}}>Entregar e ver resultado</button></>:modal==='exit'?<><h2 id="modal-title">Sair deste simulado?</h2><p>Você pode salvar para retomar neste navegador ou descartar o simulado. O cronômetro continua contando se você salvar.</p><button className="button primary full" onClick={()=>{clearExamDraft();setSession(null);setSummary(null);if(exitTab)setTab(exitTab);setExitTab(null);setModal(null)}}>Sair do simulado</button><button className="button secondary full" onClick={()=>{
+  setSession(null);setSummary(null);setTab(exitTab ?? 'practice');setExitTab(null);setModal(null);
+}}>Salvar e sair</button><button className="button secondary full" onClick={()=>setModal(null)}>Continuar respondendo</button></>:<><span className="stat-icon teal"><Info size={25}/></span><h2 id="modal-title">Feito para estudar com propósito.</h2><p>InssAprovaWeb é um projeto independente de Valdenor Tavares, sem vínculo com o INSS ou com o Governo Federal.</p><p>O banco foi aproveitado do APK 3.0.0 e recebeu o lote de 300 questões autorais. Créditos e fontes são exibidos nas correções. Consulte a legislação oficial atualizada.</p><p>O histórico de respostas e os favoritos ficam no seu navegador. Ao utilizar a sincronização manual, os registros das respostas são armazenados no Firebase Firestore, vinculados à sua conta Google. O histórico sincronizado pode ser compartilhado entre o INSSAprova Android e o InssAprovaWeb. Favoritos e metas permanecem locais nesta versão. O login é gerenciado pelo Firebase Authentication. Pedidos Pix e autorizações ficam no Firestore para controlar o acesso.</p><p>Para apagar o histórico local, remova os dados deste site no navegador; exporte um backup antes. Essa operação não exclui os registros sincronizados na nuvem. Para solicitar a exclusão dos dados sincronizados ou tratar questões sobre sua conta, procure o administrador.</p><button className="button secondary full" onClick={exportBackup}><FileDown size={17}/>Exportar meus dados de estudo</button></>}
  </section></div>}
  </div>
 }

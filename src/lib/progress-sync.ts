@@ -50,7 +50,7 @@ export function validSyncedAttempt(a: SyncedAttempt): boolean {
     a.selectedIndex <= 9 &&
     typeof a.correct === 'boolean' &&
     Number.isSafeInteger(a.createdAt) &&
-    a.createdAt > 0 &&
+    a.createdAt >= 0 &&
     (a.durationMillis === null ||
       (Number.isSafeInteger(a.durationMillis) && a.durationMillis >= 0)) &&
     (a.confidence === null || [1, 2, 3].includes(a.confidence))
